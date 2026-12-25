@@ -107,30 +107,3 @@ document.querySelectorAll('.reel').forEach(function(card){var v=card.querySelect
 // restore booking type chosen on another page
 try{var _bt=sessionStorage.getItem('bookingType');if(_bt&&document.getElementById('type'))setType(_bt);}catch(e){}
 
-setTimeout(function(){var h=document.querySelector(".hero");if(h)h.classList.add("hide-text")},5000);
-
-// Hero slider: automatic crossfade every 4 seconds, dots/arrows, pause on touch/hover
-(function(){
- var hero=document.getElementById('hero'),wrap=document.getElementById('heroSlides');
- if(!hero||!wrap)return;
- var imgs=wrap.querySelectorAll('img'),dotsWrap=document.getElementById('heroDots'),idx=0,timer=null,paused=false;
- imgs.forEach(function(_,i){var d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Show slide '+(i+1));if(i===0)d.className='active';d.addEventListener('click',function(){show(i);restart()});dotsWrap.appendChild(d)});
- var dots=dotsWrap.querySelectorAll('button');
- function show(i){idx=(i+imgs.length)%imgs.length;imgs.forEach(function(im,j){im.classList.toggle('active',j===idx)});dots.forEach(function(d,j){d.classList.toggle('active',j===idx)})}
- function next(){show(idx+1)}
- function start(){if(timer||paused)return;timer=setInterval(next,4000)}
- function stop(){clearInterval(timer);timer=null}
- function restart(){stop();start()}
- var prev=document.getElementById('heroPrev'),nxt=document.getElementById('heroNext');
- if(prev)prev.addEventListener('click',function(){show(idx-1);restart()});
- if(nxt)nxt.addEventListener('click',function(){show(idx+1);restart()});
- // pause on touch / hover / focus, resume after
- ['touchstart','mouseenter','focusin'].forEach(function(ev){hero.addEventListener(ev,function(){paused=true;stop()},{passive:true})});
- ['touchend','touchcancel','mouseleave','focusout'].forEach(function(ev){hero.addEventListener(ev,function(){paused=false;restart()},{passive:true})});
- // swipe left/right on hero
- var startX=null;
- hero.addEventListener('touchstart',function(e){startX=e.touches[0].clientX},{passive:true});
- hero.addEventListener('touchend',function(e){if(startX===null)return;var dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>45)show(idx+(dx<0?1:-1));startX=null},{passive:true});
- document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else if(!paused)restart()});
- show(0);start();
-})();
