@@ -269,6 +269,18 @@ section[id],div[id]{scroll-margin-top:84px}
 <section id="banquet" class="banquet"><div class="wrap reveal"><div class="eyebrow">Weddings &amp; Events</div><h2>Your celebration, beautifully hosted</h2>
 <p>Four halls. Main hall: 300 seated / 500 floating, bridal room, parking for 50 cars.</p>
 <div class="pills"><span>Weddings</span><span>Receptions</span><span>Engagements</span><span>Birthdays</span><span>Corporate Events</span><span>Family Functions</span></div>
+<div class="carousel banquet-car" data-carousel aria-label="Banquet photos">
+<div class="car-track">
+<img loading="lazy" src="https://thebridgehotel.in/img/banner1.jpg" alt="The Bridge Hotel banquet photo 1">
+<img loading="lazy" src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=1200&auto=format&fit=crop" alt="Wedding banquet hall">
+<img loading="lazy" src="https://thebridgehotel.in/img/banner2.jpg" alt="The Bridge Hotel banquet photo 2">
+<img loading="lazy" src="https://thebridgehotel.in/img/banner3.jpg" alt="The Bridge Hotel banquet photo 3">
+</div>
+<button type="button" class="car-btn prev" aria-label="Previous photo">&#8249;</button>
+<button type="button" class="car-btn next" aria-label="Next photo">&#8250;</button>
+<div class="car-dots"></div><span class="car-count"></span>
+</div>
+<p class="car-hint">Swipe to see more photos &middot; tap a photo to view</p>
 <a class="btn" href="#book" onclick="setType('Banquet / Wedding')">Check Your Date</a></div></section>
 
 <section id="dining"><div class="wrap split reveal"><div><div class="eyebrow">Dining</div><h2>Brij of Spices — our multi-cuisine restaurant</h2>
@@ -347,9 +359,10 @@ const waLink=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 document.getElementById('wafloat').href=waLink('Hello The Bridge Hotel, I want to enquire about a booking.');
 const _wm=document.getElementById('wamobile');if(_wm)_wm.href=waLink('Hello The Bridge Hotel, I want to enquire about a booking.');
 const rooms=[
-['Executive Room','photo-1611892440504-42a792e24d32','Single & double occupancy.',['AC room','Wi-Fi in entire building','Safety deposit locker']],
-['Family Suite','photo-1590490360182-c33d57733427','For families and wedding guests.',['AC suite','Wi-Fi in entire building','Safety deposit locker']]];
-document.getElementById('roomcards').innerHTML=rooms.map(r=>`<article class="card"><img loading="lazy" src="https://images.unsplash.com/${r[1]}?q=80&w=1200&auto=format&fit=crop" alt="${r[0]}"><div><h3>${r[0]}</h3><span class="price-note">Price on enquiry</span><p>${r[2]}</p><ul>${r[3].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn dark" href="#book" onclick="setType('${r[0]}')">Enquire on WhatsApp</a></div></article>`).join('');
+['Executive Room',['photo-1611892440504-42a792e24d32','photo-1582719478250-c89cae4dc85b','photo-1578683010236-d716f9a3f461','photo-1445019980597-93fa8acb246c'],'Single & double occupancy.',['AC room','Wi-Fi in entire building','Safety deposit locker']],
+['Family Suite',['photo-1590490360182-c33d57733427','photo-1566073771259-6a8506099945','photo-1551882547-ff40c63fe5fa','photo-1571896349842-33c89424de2d'],'For families and wedding guests.',['AC suite','Wi-Fi in entire building','Safety deposit locker']]];
+function carouselHTML(imgs,label){return `<div class="carousel" data-carousel aria-label="${label} photos"><div class="car-track">${imgs.map((im,i)=>`<img loading="lazy" src="https://images.unsplash.com/${im}?q=80&w=1200&auto=format&fit=crop" alt="${label} photo ${i+1}">`).join('')}</div><button type="button" class="car-btn prev" aria-label="Previous photo">&#8249;</button><button type="button" class="car-btn next" aria-label="Next photo">&#8250;</button><div class="car-dots"></div><span class="car-count"></span></div><p class="car-hint dark-hint">Swipe to see more photos &middot; tap a photo to view</p>`}
+document.getElementById('roomcards').innerHTML=rooms.map(r=>`<article class="card">${carouselHTML(r[1],r[0])}<div class="card-body"><h3>${r[0]}</h3><span class="price-note">Price on enquiry</span><p>${r[2]}</p><ul>${r[3].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn dark" href="#book" onclick="setType('${r[0]}')">Enquire on WhatsApp</a></div></article>`).join('');
 const oldGal=['https://thebridgehotel.in/img/banner1.jpg','https://thebridgehotel.in/img/banner2.jpg','https://thebridgehotel.in/img/banner3.jpg','https://thebridgehotel.in/img/banner4.jpg'];
 const gal=['photo-1566073771259-6a8506099945','photo-1519167758481-83f550bb49b3','photo-1611892440504-42a792e24d32','photo-1414235077428-338989a2e8c0','photo-1551882547-ff40c63fe5fa','photo-1582719478250-c89cae4dc85b','photo-1578683010236-d716f9a3f461','photo-1445019980597-93fa8acb246c'];
 document.getElementById('gal').innerHTML=oldGal.map(g=>`<img loading="lazy" src="${g}" alt="The Bridge Hotel photo" onclick="openLb(this.src)">`).join('')+gal.map(g=>`<img loading="lazy" src="https://images.unsplash.com/${g}?q=80&w=1000&auto=format&fit=crop" alt="Hotel photo" onclick="openLb(this.src)">`).join('');
@@ -435,4 +448,75 @@ form input[type=date]{font-size:14px;padding:12px 8px;min-width:0;width:100%}
 </style>
 <script>
 document.querySelectorAll('.reel').forEach(function(card){var v=card.querySelector('video');card.addEventListener('click',function(){if(v.paused){document.querySelectorAll('.reel video').forEach(function(o){if(o!==v){o.pause();o.closest('.reel').classList.remove('playing')}});v.play();card.classList.add('playing')}else{v.pause();card.classList.remove('playing')}})});
-</script></body></html>
+</script>
+<style id="offers-carousel-fix">
+/* Offers: compact elegant cards (were huge/tall on mobile) */
+#offers{padding:52px 6vw}
+#offers h2{font-size:clamp(28px,4vw,44px);margin:10px 0 22px}
+.offergrid{gap:10px;max-width:980px;margin:0 auto}
+.offer{padding:16px 18px;border-radius:16px;border-left:3px solid #c9a45c}
+.offer h3{font-size:19px;line-height:1.25;margin:0 0 4px}
+.offer p{font-size:14.5px;line-height:1.45}
+#offers .btn{padding:12px 26px}
+@media(min-width:700px){.offer{padding:20px}.offer h3{font-size:20px}}
+
+/* Rooms: two cards centred, not stretched across 3 columns */
+#roomcards{grid-template-columns:repeat(2,1fr);max-width:920px;margin:0 auto}
+@media(max-width:900px){#roomcards{grid-template-columns:1fr;max-width:520px}}
+.card .card-body{padding:22px}
+.card:hover{transform:none}
+.card:hover img{transform:none}
+
+/* Photo carousel (rooms + banquet): swipe, arrows, dots, counter */
+.carousel{position:relative;overflow:hidden;background:#071a15}
+.card .carousel,.card .car-track,.card .car-dots{padding:0}
+.car-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.car-track::-webkit-scrollbar{display:none}
+.car-track img{flex:0 0 100%;width:100%;height:250px;object-fit:cover;scroll-snap-align:start;cursor:zoom-in}
+.banquet-car{max-width:760px;margin:6px auto 10px;border-radius:18px;border:1px solid rgba(220,188,125,.55);box-shadow:0 22px 50px rgba(0,0,0,.35);text-align:left}
+.banquet-car .car-track img{height:320px}
+@media(max-width:900px){.banquet-car .car-track img{height:240px}.car-track img{height:230px}}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid rgba(220,188,125,.8);background:rgba(7,26,21,.62);color:#f7ead0;font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center;z-index:3;-webkit-tap-highlight-color:transparent}
+.car-btn:active{background:#12362b}
+.car-btn.prev{left:10px}.car-btn.next{right:10px}
+.car-dots{position:absolute;left:0;right:0;bottom:10px;display:flex;gap:6px;justify-content:center;z-index:3;pointer-events:none}
+.car-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);transition:.25s}
+.car-dots i.on{background:#dcbc7d;transform:scale(1.25)}
+.car-count{position:absolute;top:10px;right:12px;z-index:3;background:rgba(7,26,21,.62);color:#f7ead0;font-size:12px;font-weight:600;letter-spacing:.06em;padding:4px 10px;border-radius:999px}
+.car-hint{font-size:12.5px;letter-spacing:.04em;color:#e8e2d2;margin:0 auto 22px;text-align:center}
+.car-hint.dark-hint{color:#8a7a55;margin:8px 0 0;padding:0 12px}
+</style>
+<script>
+(function(){
+ document.querySelectorAll('[data-carousel]').forEach(function(car){
+  var track=car.querySelector('.car-track'),imgs=track.querySelectorAll('img'),
+      dots=car.querySelector('.car-dots'),count=car.querySelector('.car-count'),idx=0;
+  imgs.forEach(function(_,i){var d=document.createElement('i');if(i===0)d.className='on';dots.appendChild(d)});
+  function show(i){
+    idx=Math.max(0,Math.min(imgs.length-1,i));
+    dots.querySelectorAll('i').forEach(function(d,j){d.classList.toggle('on',j===idx)});
+    if(count)count.textContent=(idx+1)+' / '+imgs.length;
+  }
+  function go(i){show(i);track.scrollTo({left:idx*track.clientWidth,behavior:'smooth'})}
+  car.querySelector('.prev').addEventListener('click',function(){go(idx-1)});
+  car.querySelector('.next').addEventListener('click',function(){go(idx+1)});
+  var tick=false;
+  track.addEventListener('scroll',function(){
+    if(tick)return;tick=true;
+    requestAnimationFrame(function(){tick=false;
+      if(track.clientWidth)show(Math.round(track.scrollLeft/track.clientWidth));
+    });
+  },{passive:true});
+  var downX=null;
+  track.addEventListener('pointerdown',function(e){downX=e.clientX});
+  imgs.forEach(function(img){
+    img.addEventListener('click',function(e){
+      if(downX!==null&&Math.abs(e.clientX-downX)>8)return; /* was a swipe, not a tap */
+      if(typeof openLb==='function')openLb(img.src);
+    });
+  });
+  show(0);
+ });
+})();
+</script>
+</body></html>
