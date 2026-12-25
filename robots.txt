@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bridge-hotel-kanpur.vercel.app/sitemap.xml
