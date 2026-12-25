@@ -208,7 +208,7 @@ section[id],div[id]{scroll-margin-top:84px}
 <div class="bookwrap"><form class="bookbar" id="quickbook">
 <label>Check-in<input type="date" name="in" required></label>
 <label>Check-out<input type="date" name="out" required></label>
-<div class="field"><span>Guests — tap to select</span><input type="hidden" name="guests" id="qb-guests" value="2 Guests"><div class="chipgroup" data-input="qb-guests" role="group" aria-label="Guests"><button type="button" class="chip" data-value="1 Guest">1</button><button type="button" class="chip on" data-value="2 Guests">2</button><button type="button" class="chip" data-value="3 Guests">3</button><button type="button" class="chip" data-value="4+ Guests">4+</button></div></div>
+<div class="field"><span>Guests — tap to select</span><input type="hidden" name="guests" id="qb-guests" value="2 Guests"><div class="chipgroup" data-input="qb-guests" role="group" aria-label="Guests"><button type="button" class="chip" data-value="1 Guest">1</button><button type="button" class="chip on" data-value="2 Guests">2</button><button type="button" class="chip" data-value="3 Guests">3</button><button type="button" class="chip" data-value="4+ Guests">4+</button></div><label class="customguests">Custom guests <input type="number" min="1" max="1000" inputmode="numeric" placeholder="e.g. 6" data-custom-for="qb-guests"></label></div>
 <div class="field"><span>Room / Banquet — tap to select</span><input type="hidden" name="room" id="qb-room" value="Executive Room"><div class="chipgroup" data-input="qb-room" role="group" aria-label="Room"><button type="button" class="chip on" data-value="Executive Room">Executive Room</button><button type="button" class="chip" data-value="Family Suite">Family Suite</button><button type="button" class="chip" data-value="Banquet / Wedding">Banquet</button></div></div>
 <button class="btn" type="submit">Check Availability</button></form>
 </div>
@@ -257,10 +257,10 @@ Form opens WhatsApp with your details ready.</p></div>
 <label style="font-size:12px;letter-spacing:.1em">CHECK-IN<input type="date" name="in"></label>
 <label style="font-size:12px;letter-spacing:.1em">CHECK-OUT<input type="date" name="out"></label>
 <div class="chipfield"><span class="chip-label">Booking for — tap to select</span><input type="hidden" name="type" id="type" value="Executive Room"><div class="chipgroup" data-input="type" role="group" aria-label="Booking type"><button type="button" class="chip on" data-value="Executive Room">Executive Room</button><button type="button" class="chip" data-value="Family Suite">Family Suite</button><button type="button" class="chip" data-value="Banquet / Wedding">Banquet</button><button type="button" class="chip" data-value="Dining">Dining</button><button type="button" class="chip" data-value="Other Enquiry">Other</button></div></div>
-<div class="chipfield"><span class="chip-label">Guests — tap to select</span><input type="hidden" name="guests" id="enq-guests" value="2 Guests"><div class="chipgroup" data-input="enq-guests" role="group" aria-label="Guests"><button type="button" class="chip" data-value="1 Guest">1</button><button type="button" class="chip on" data-value="2 Guests">2</button><button type="button" class="chip" data-value="3 Guests">3</button><button type="button" class="chip" data-value="4+ Guests">4+</button><button type="button" class="chip" data-value="100+ (Banquet)">100+ Banquet</button></div></div>
-<textarea rows="3" name="msg" placeholder="Anything we should know? (occasion, extra bed, early check-in...)"></textarea>
-<button class="btn dark" type="submit">Send on WhatsApp</button>
-<button class="btn dark" type="button" id="mailbtn" style="background:transparent;color:var(--g)">Send by Email</button>
+<div class="chipfield"><span class="chip-label">Guests — tap to select</span><input type="hidden" name="guests" id="enq-guests" value="2 Guests"><div class="chipgroup" data-input="enq-guests" role="group" aria-label="Guests"><button type="button" class="chip" data-value="1 Guest">1</button><button type="button" class="chip on" data-value="2 Guests">2</button><button type="button" class="chip" data-value="3 Guests">3</button><button type="button" class="chip" data-value="4+ Guests">4+</button><button type="button" class="chip" data-value="100+ (Banquet)">100+ Banquet</button></div><label class="customguests">Custom guests <input type="number" min="1" max="1000" inputmode="numeric" placeholder="e.g. 150" data-custom-for="enq-guests"></label></div>
+<textarea class="full" rows="3" name="msg" placeholder="Anything we should know? (occasion, extra bed, early check-in...)"></textarea>
+<button class="btn wa-submit full" type="submit">Send on WhatsApp</button>
+<button class="btn email-submit full" type="button" id="mailbtn">Send by Email</button>
 </form></div></section>
 
 <section style="padding-top:10px"><div class="wrap reveal"><div class="eyebrow">Find Us</div><h2>In the heart of Kanpur</h2>
@@ -338,6 +338,36 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){var l=docum
 document.querySelectorAll('form').forEach(function(f){
  var i=f.querySelector('input[name=in]'),o=f.querySelector('input[name=out]');
  if(i&&o){i.addEventListener('change',function(){var d=new Date(i.value);d.setDate(d.getDate()+1);var v=d.toISOString().slice(0,10);o.min=v;if(o.value<=i.value)o.value=v});}
+});
+</script>
+
+<style id="booking-fix2">
+*{box-sizing:border-box}html,body{overflow-x:hidden;max-width:100%}
+.bookbar{max-width:100%;overflow:hidden}
+.bookbar .field{min-width:0}
+.chipgroup{display:flex;flex-wrap:wrap!important;gap:8px;max-width:100%}
+.chip{flex:1 1 64px!important;min-width:0!important;max-width:100%;white-space:normal;text-align:center;padding:10px 8px!important}
+.customguests{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px;font-weight:600;color:#12362b;text-transform:none;letter-spacing:0}
+.customguests input{width:110px;padding:10px 12px;border:1.5px solid #c9a45c;border-radius:999px;font-size:16px;background:#fff;color:#12362b}
+#enquiry textarea{grid-column:1/-1;width:100%}
+#enquiry .wa-submit{grid-column:1/-1;width:100%;background:#128c4b!important;color:#fff!important;border-radius:999px;padding:16px;font-weight:700;letter-spacing:.08em}
+#enquiry .email-submit{grid-column:1/-1;width:100%;background:#fff!important;color:#12362b!important;border:1.5px solid #12362b;border-radius:999px;padding:15px;font-weight:700;letter-spacing:.08em}
+@media(max-width:900px){form{grid-template-columns:1fr!important}form>*{min-width:0}.chip{flex-basis:60px!important}}
+</style>
+<script>
+document.querySelectorAll('[data-custom-for]').forEach(function(inp){
+ inp.addEventListener('input',function(){
+  var v=inp.value.trim(); if(!v)return;
+  var hidden=document.getElementById(inp.dataset.customFor);
+  if(hidden)hidden.value=v+(v==='1'?' Guest':' Guests');
+  var g=document.querySelector('.chipgroup[data-input="'+inp.dataset.customFor+'"]');
+  if(g)g.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on')});
+ });
+});
+document.querySelectorAll('.chipgroup').forEach(function(g){
+ g.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){
+  var inp=document.querySelector('[data-custom-for="'+g.dataset.input+'"]'); if(inp)inp.value='';
+ })});
 });
 </script>
 </body></html>
