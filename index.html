@@ -65,7 +65,7 @@ footer{background:var(--g2);color:#cfc9b8;text-align:center;padding:56px 20px 11
 <label>Check-in<input type="date" name="in" required></label>
 <label>Check-out<input type="date" name="out" required></label>
 <label>Guests<select name="guests"><option>1 Guest</option><option selected>2 Guests</option><option>3 Guests</option><option>4+ Guests</option></select></label>
-<label>Room<select name="room"><option>Deluxe Room</option><option>Premium Room</option><option>Suite</option><option>Banquet / Wedding</option></select></label>
+<label>Room<select name="room"><option>Executive Room</option><option>Family Suite</option><option>Banquet / Wedding</option></select></label>
 <button class="btn" type="submit">Check Availability</button></form></div>
 
 <section id="about"><div class="wrap split reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?q=80&w=1400&auto=format&fit=crop" alt="Hotel lobby">
@@ -78,24 +78,24 @@ footer{background:var(--g2);color:#cfc9b8;text-align:center;padding:56px 20px 11
 <p class="lead">AC rooms with Wi-Fi, flat-screen TV and room service. Tap enquire — we confirm availability and best rate on WhatsApp, no advance needed to ask.</p><div class="cards" id="roomcards"></div></div></section>
 
 <section id="banquet" class="banquet"><div class="wrap reveal"><div class="eyebrow">Weddings &amp; Events</div><h2>Your celebration, beautifully hosted</h2>
-<p>Four banquet halls for weddings, receptions and family functions, with in-house catering and a team that plans with you — from guest welcome to the last dance.</p>
+<p>Four banquet halls for weddings, receptions and family functions. The main hall hosts up to 300 guests seated and 500 floating (approx. 5,600 sq ft), with bridal room, power backup and parking for 50 cars.</p>
 <div class="pills"><span>Weddings</span><span>Receptions</span><span>Engagements</span><span>Birthdays</span><span>Corporate Events</span><span>Family Functions</span></div>
 <a class="btn" href="#book" onclick="setType('Banquet / Wedding')">Check Your Date</a></div></section>
 
-<section id="dining"><div class="wrap split reveal"><div><div class="eyebrow">Dining</div><h2>Multi-cuisine, made to gather around</h2>
-<p>Our multi-cuisine restaurant serves family meals, celebration menus and in-room dining — tell us your guest count and preferences, we will plan the menu with you.</p>
-<p>Bar lounge evenings, breakfast spreads and banquet catering for your special day.</p><a class="btn dark" href="#book" onclick="setType('Dining')">Reserve a Table</a></div>
+<section id="dining"><div class="wrap split reveal"><div><div class="eyebrow">Dining</div><h2>Brij of Spices — our multi-cuisine restaurant</h2>
+<p>Brij of Spices, the hotel's multi-cuisine restaurant, serves family meals, celebration menus and in-room dining — tell us your guest count and preferences, we will plan the menu with you.</p>
+<p>Evenings at the disco & bar lounge, and banquet catering for your special day.</p><a class="btn dark" href="#book" onclick="setType('Dining')">Reserve a Table</a></div>
 <img loading="lazy" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1400&auto=format&fit=crop" alt="Restaurant dining"></div></section>
 
 <section style="padding-top:20px"><div class="wrap reveal"><div class="eyebrow">Amenities</div><h2>Everything you need</h2><p class="lead">Facilities as listed for the property — confirm current availability with our team.</p>
 <div class="amen">
 <div><i>🛏️</i><b>AC Rooms</b></div><div><i>📶</i><b>Free Wi-Fi</b></div><div><i>🍽️</i><b>Restaurant</b></div><div><i>🥂</i><b>Bar &amp; Lounge</b></div>
 <div><i>💆</i><b>Spa</b></div><div><i>🏋️</i><b>Gym</b></div><div><i>🏊</i><b>Swimming Pool</b></div><div><i>🎬</i><b>Multiplex</b></div>
-<div><i>🎉</i><b>4 Banquet Halls</b></div><div><i>🚗</i><b>Free Parking</b></div><div><i>🛎️</i><b>24×7 Front Desk</b></div><div><i>🧺</i><b>Laundry</b></div>
+<div><i>🎉</i><b>4 Banquet Halls</b></div><div><i>🚗</i><b>Free Parking</b></div><div><i>🛎️</i><b>24×7 Front Desk</b></div><div><i>🧺</i><b>Laundry</b></div><div><i>🪩</i><b>Disco</b></div><div><i>🔐</i><b>Safety Locker</b></div><div><i>👰</i><b>Bridal Room</b></div><div><i>⚡</i><b>Power Backup</b></div>
 </div></div></section>
 
 <section id="gallery" class="dark"><div class="wrap reveal"><div class="eyebrow">Gallery</div><h2>Moments at The Bridge</h2>
-<p class="lead">Tap any photo to view. (Placeholder imagery — hotel's real photos coming soon.)</p><div class="gallery" id="gal"></div></div></section>
+<p class="lead">Tap any photo to view. (First photos are from the hotel's previous website; remaining imagery is placeholder.)</p><div class="gallery" id="gal"></div></div></section>
 
 <section id="book"><div class="wrap contact reveal"><div><div class="eyebrow">Book / Enquire</div><h2>Easy booking, one message</h2>
 <p class="info"><b>The Bridge Hotel</b><br>84/78, GT Road, Anwarganj, Jareeb Chowki,<br>Kanpur, Uttar Pradesh 208003<br><br>
@@ -106,7 +106,7 @@ Fill the form — it opens WhatsApp with your details ready. Prefer email? Use t
 <input required name="name" placeholder="Your name"><input required name="phone" type="tel" placeholder="Phone / WhatsApp">
 <label style="font-size:12px;letter-spacing:.1em">CHECK-IN<input type="date" name="in"></label>
 <label style="font-size:12px;letter-spacing:.1em">CHECK-OUT<input type="date" name="out"></label>
-<select name="type" id="type"><option>Deluxe Room</option><option>Premium Room</option><option>Suite</option><option>Banquet / Wedding</option><option>Dining</option><option>Other Enquiry</option></select>
+<select name="type" id="type"><option>Executive Room</option><option>Family Suite</option><option>Banquet / Wedding</option><option>Dining</option><option>Other Enquiry</option></select>
 <select name="guests"><option>1 Guest</option><option selected>2 Guests</option><option>3 Guests</option><option>4+ Guests</option><option>100+ (Banquet)</option></select>
 <textarea rows="3" name="msg" placeholder="Anything we should know? (occasion, extra bed, early check-in...)"></textarea>
 <button class="btn dark" type="submit">Send on WhatsApp</button>
@@ -121,9 +121,9 @@ Fill the form — it opens WhatsApp with your details ready. Prefer email? Use t
 <section style="background:#fff"><div class="wrap reveal" style="max-width:820px"><div class="eyebrow">Good to Know</div><h2>Frequently asked</h2>
 <details><summary>How do I book a room?</summary><p>Use the booking form above or message us on WhatsApp with your dates and guests. We confirm availability and rate, then block your room.</p></details>
 <details><summary>Where exactly is the hotel?</summary><p>84/78, GT Road, Anwarganj, Jareeb Chowki, Kanpur 208003, next to City Club — about 3 km from Kanpur Central Railway Station.</p></details>
-<details><summary>Can I book a banquet for a wedding?</summary><p>Yes, we have 4 banquet halls. Share your date and approx. guest count on WhatsApp and our team will share options and a quote.</p></details>
-<details><summary>Is parking available?</summary><p>Yes, on-site parking is available for guests.</p></details>
-<details><summary>What are check-in / check-out times?</summary><p>Please confirm with our front desk on call/WhatsApp — early check-in is subject to availability.</p></details>
+<details><summary>Can I book a banquet for a wedding?</summary><p>Yes, we have 4 banquet halls; the main hall seats 300 and holds 500 floating. Share your date and approx. guest count on WhatsApp and our team will share options and a quote.</p></details>
+<details><summary>Is parking available?</summary><p>Yes, parking for up to 50 cars is listed for the venue.</p></details>
+<details><summary>What are check-in / check-out times?</summary><p>Check-in 12 noon, check-out 10 AM (as listed by the hotel). Early check-in is subject to availability — please confirm on call/WhatsApp.</p></details>
 </div></section>
 
 <footer><b>THE BRIDGE HOTEL</b><br>84/78 GT Road, Kanpur 208003 • +91 96967 55955 • thebridge.knp@gmail.com<br>
@@ -139,12 +139,12 @@ const waLink=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 document.getElementById('wafloat').href=waLink('Hello The Bridge Hotel, I want to enquire about a booking.');
 document.getElementById('wamobile').href=waLink('Hello The Bridge Hotel, I want to enquire about a booking.');
 const rooms=[
-['Deluxe Room','photo-1611892440504-42a792e24d32','A calm, comfortable AC room for business travellers and couples.',['AC + Wi-Fi + TV','Work-friendly desk','Daily housekeeping']],
-['Premium Room','photo-1590490360182-c33d57733427','More space and warmth for families and longer stays.',['Spacious layout','Family friendly','Room service']],
-['Suite','photo-1582719478250-c89cae4dc85b','Our most elegant stay, ideal for special occasions and wedding hosts.',['Lounge seating','Premium ambience','Priority service']]];
+['Executive Room','photo-1611892440504-42a792e24d32','Executive rooms on single & double occupancy — cozy and affordable accommodation, as the hotel describes it.',['AC room','Wi-Fi in entire building','Safety deposit locker']],
+['Family Suite','photo-1590490360182-c33d57733427','Family Suite on single & double occupancy for families and wedding guests.',['AC suite','Wi-Fi in entire building','Safety deposit locker']]];
 document.getElementById('roomcards').innerHTML=rooms.map(r=>`<article class="card"><img loading="lazy" src="https://images.unsplash.com/${r[1]}?q=80&w=1200&auto=format&fit=crop" alt="${r[0]}"><div><h3>${r[0]}</h3><p>${r[2]}</p><ul>${r[3].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn dark" href="#book" onclick="setType('${r[0]}')">Enquire on WhatsApp</a></div></article>`).join('');
+const oldGal=['https://thebridgehotel.in/img/banner1.jpg','https://thebridgehotel.in/img/banner2.jpg','https://thebridgehotel.in/img/banner3.jpg','https://thebridgehotel.in/img/banner4.jpg'];
 const gal=['photo-1566073771259-6a8506099945','photo-1519167758481-83f550bb49b3','photo-1611892440504-42a792e24d32','photo-1414235077428-338989a2e8c0','photo-1551882547-ff40c63fe5fa','photo-1582719478250-c89cae4dc85b','photo-1578683010236-d716f9a3f461','photo-1445019980597-93fa8acb246c'];
-document.getElementById('gal').innerHTML=gal.map(g=>`<img loading="lazy" src="https://images.unsplash.com/${g}?q=80&w=1000&auto=format&fit=crop" alt="Hotel photo" onclick="openLb(this.src)">`).join('');
+document.getElementById('gal').innerHTML=oldGal.map(g=>`<img loading="lazy" src="${g}" alt="The Bridge Hotel photo" onclick="openLb(this.src)">`).join('')+gal.map(g=>`<img loading="lazy" src="https://images.unsplash.com/${g}?q=80&w=1000&auto=format&fit=crop" alt="Hotel photo" onclick="openLb(this.src)">`).join('');
 const lb=document.getElementById('lb');function openLb(s){document.getElementById('lbimg').src=s.replace('w=1000','w=1800');lb.classList.add('open')}
 lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('open')});
 function setType(t){document.getElementById('type').value=t}
@@ -158,4 +158,5 @@ function enquiryText(){const f=new FormData(document.getElementById('enquiry'));
 return `Hello The Bridge Hotel,\nName: ${f.get('name')}\nPhone: ${f.get('phone')}\nBooking: ${f.get('type')}\nCheck-in: ${f.get('in')||'-'}  Check-out: ${f.get('out')||'-'}\nGuests: ${f.get('guests')}\n${f.get('msg')||''}`}
 document.getElementById('enquiry').addEventListener('submit',e=>{e.preventDefault();open(waLink(enquiryText()),'_blank')});
 document.getElementById('mailbtn').addEventListener('click',()=>{location.href=`mailto:thebridge.knp@gmail.com?subject=${encodeURIComponent('Website Booking Enquiry')}&body=${encodeURIComponent(enquiryText())}`});
-</script></body></html>
+</script><!-- Details sourced 2026-12-25 from thebridgehotel.in (rooms Executive/Family Suite single-double, Brij of Spices, disco, check-in 12/check-out 10, Wi-Fi, locker, address/phones, distances) and WeddingBazaar listing (300 seated/500 floating, 5600 sqft, 50 parking, bridal room, power backup). No prices invented. -->
+</body></html>
