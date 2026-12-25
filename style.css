@@ -417,3 +417,5 @@ body.subpage .menu{color:#4a3423}
 .page-hero p{max-width:720px;margin:0 auto;color:#6b4a35;font-size:17px}
 nav a.active{color:#a9823f!important;font-weight:600}
 @media(max-width:900px){.page-hero{padding:128px 20px 42px}}
+
+.hero .kicker{color:#fff!important;font-weight:700;text-shadow:0 2px 14px rgba(0,0,0,.65),0 1px 3px rgba(0,0,0,.8)}
