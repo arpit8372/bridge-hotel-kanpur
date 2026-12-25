@@ -119,6 +119,21 @@ footer{background:var(--g2);border-top:2px solid var(--gold)}
 .bookbar{border-top:4px solid var(--gold)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .btn.dark{color:#f7ead0!important}
+
+/* BOOKING CHIPS FIX 2026-12-25 */
+.bookbar{grid-template-columns:1fr 1fr!important}
+.bookbar .field{grid-column:span 2;padding:12px 14px;border-top:1px solid #e6ddc9;background:#fff}
+.bookbar .field>span,.chip-label{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#8a7a55;margin-bottom:8px}
+.bookbar>button{grid-column:span 2;padding:16px}
+.chipgroup{display:flex;flex-wrap:wrap;gap:8px}
+.chip{appearance:none;-webkit-appearance:none;border:1.5px solid #c9a45c;background:#fff;color:#12362b;font-family:inherit;font-size:15px;font-weight:600;line-height:1.2;padding:12px 16px;min-height:46px;border-radius:999px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.chip:active{transform:scale(.97)}
+.chip.on{background:#12362b;color:#fff!important;border-color:#12362b;box-shadow:0 6px 16px rgba(18,54,43,.3)}
+form .chipfield{grid-column:span 2}
+.mobilebar a:last-child,#wamobile{background:#128c4b!important;color:#fff!important;font-weight:700!important}
+.wa{color:#fff!important}
+#enquiry button[type=submit]{background:#128c4b!important;color:#fff!important;font-weight:700}
+@media(max-width:900px){.chip{flex:1 1 auto;padding:12px 10px;font-size:15px}}
 </style><style id="mobile-fix">
 section[id],div[id]{scroll-margin-top:84px}
 .top{background:rgba(7,26,21,.97);z-index:90;box-shadow:0 6px 24px rgba(0,0,0,.22)}
@@ -161,10 +176,10 @@ section[id],div[id]{scroll-margin-top:84px}
 <div class="bookwrap"><form class="bookbar" id="quickbook">
 <label>Check-in<input type="date" name="in" required></label>
 <label>Check-out<input type="date" name="out" required></label>
-<label>Guests<select name="guests"><option>1 Guest</option><option selected>2 Guests</option><option>3 Guests</option><option>4+ Guests</option></select></label>
-<label>Room<select name="room"><option>Executive Room</option><option>Family Suite</option><option>Banquet / Wedding</option></select></label>
+<div class="field"><span>Guests — tap to select</span><input type="hidden" name="guests" id="qb-guests" value="2 Guests"><div class="chipgroup" data-input="qb-guests" role="group" aria-label="Guests"><button type="button" class="chip" data-value="1 Guest">1</button><button type="button" class="chip on" data-value="2 Guests">2</button><button type="button" class="chip" data-value="3 Guests">3</button><button type="button" class="chip" data-value="4+ Guests">4+</button></div></div>
+<div class="field"><span>Room / Banquet — tap to select</span><input type="hidden" name="room" id="qb-room" value="Executive Room"><div class="chipgroup" data-input="qb-room" role="group" aria-label="Room"><button type="button" class="chip on" data-value="Executive Room">Executive Room</button><button type="button" class="chip" data-value="Family Suite">Family Suite</button><button type="button" class="chip" data-value="Banquet / Wedding">Banquet</button></div></div>
 <button class="btn" type="submit">Check Availability</button></form>
-<p class="direct">Book direct on WhatsApp</p></div>
+</div>
 
 <section id="about"><div class="wrap split reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?q=80&w=1400&auto=format&fit=crop" alt="Hotel lobby">
 <div><div class="eyebrow">Welcome</div><h2>Hospitality, the Bridge way</h2>
@@ -209,8 +224,8 @@ Form opens WhatsApp with your details ready.</p></div>
 <input required name="name" placeholder="Your name"><input required name="phone" type="tel" placeholder="Phone / WhatsApp">
 <label style="font-size:12px;letter-spacing:.1em">CHECK-IN<input type="date" name="in"></label>
 <label style="font-size:12px;letter-spacing:.1em">CHECK-OUT<input type="date" name="out"></label>
-<select name="type" id="type"><option>Executive Room</option><option>Family Suite</option><option>Banquet / Wedding</option><option>Dining</option><option>Other Enquiry</option></select>
-<select name="guests"><option>1 Guest</option><option selected>2 Guests</option><option>3 Guests</option><option>4+ Guests</option><option>100+ (Banquet)</option></select>
+<div class="chipfield"><span class="chip-label">Booking for — tap to select</span><input type="hidden" name="type" id="type" value="Executive Room"><div class="chipgroup" data-input="type" role="group" aria-label="Booking type"><button type="button" class="chip on" data-value="Executive Room">Executive Room</button><button type="button" class="chip" data-value="Family Suite">Family Suite</button><button type="button" class="chip" data-value="Banquet / Wedding">Banquet</button><button type="button" class="chip" data-value="Dining">Dining</button><button type="button" class="chip" data-value="Other Enquiry">Other</button></div></div>
+<div class="chipfield"><span class="chip-label">Guests — tap to select</span><input type="hidden" name="guests" id="enq-guests" value="2 Guests"><div class="chipgroup" data-input="enq-guests" role="group" aria-label="Guests"><button type="button" class="chip" data-value="1 Guest">1</button><button type="button" class="chip on" data-value="2 Guests">2</button><button type="button" class="chip" data-value="3 Guests">3</button><button type="button" class="chip" data-value="4+ Guests">4+</button><button type="button" class="chip" data-value="100+ (Banquet)">100+ Banquet</button></div></div>
 <textarea rows="3" name="msg" placeholder="Anything we should know? (occasion, extra bed, early check-in...)"></textarea>
 <button class="btn dark" type="submit">Send on WhatsApp</button>
 <button class="btn dark" type="button" id="mailbtn" style="background:transparent;color:var(--g)">Send by Email</button>
@@ -250,7 +265,7 @@ const gal=['photo-1566073771259-6a8506099945','photo-1519167758481-83f550bb49b3'
 document.getElementById('gal').innerHTML=oldGal.map(g=>`<img loading="lazy" src="${g}" alt="The Bridge Hotel photo" onclick="openLb(this.src)">`).join('')+gal.map(g=>`<img loading="lazy" src="https://images.unsplash.com/${g}?q=80&w=1000&auto=format&fit=crop" alt="Hotel photo" onclick="openLb(this.src)">`).join('');
 const lb=document.getElementById('lb');function openLb(s){document.getElementById('lbimg').src=s.replace('w=1000','w=1800');lb.classList.add('open')}
 lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('open')});
-function setType(t){document.getElementById('type').value=t}
+function setType(t){var i=document.getElementById('type');i.value=t;document.querySelectorAll('.chipgroup[data-input=type] .chip').forEach(function(c){c.classList.toggle('on',c.dataset.value===t)})}
 addEventListener('scroll',()=>document.getElementById('top').classList.toggle('scrolled',scrollY>40));
 document.getElementById('y').textContent=new Date().getFullYear();
 const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')));document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
@@ -266,4 +281,18 @@ document.getElementById('mailbtn').addEventListener('click',()=>{location.href=`
 (function(){var fmt=function(d){return d.toISOString().slice(0,10)};var t=new Date(),tm=new Date(Date.now()+864e5);
 document.querySelectorAll('input[type=date][name=in]').forEach(function(i){if(!i.value)i.value=fmt(t);i.min=fmt(t)});
 document.querySelectorAll('input[type=date][name=out]').forEach(function(i){if(!i.value)i.value=fmt(tm);i.min=fmt(tm)});})();
-</script></body></html>
+</script>
+<script>
+window.tabType=function(b,t){document.querySelectorAll('.tabs button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');setType(t)};
+document.querySelectorAll('.chipgroup').forEach(function(g){
+  var input=document.getElementById(g.dataset.input);
+  g.querySelectorAll('.chip').forEach(function(c){
+    c.addEventListener('click',function(){
+      g.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});
+      c.classList.add('on');
+      if(input)input.value=c.dataset.value;
+    });
+  });
+});
+</script>
+</body></html>
