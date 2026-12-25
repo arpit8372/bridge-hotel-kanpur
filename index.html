@@ -227,7 +227,64 @@ section[id],div[id]{scroll-margin-top:84px}
  #enquiry textarea{grid-column:1/-1!important;width:100%!important;height:90px;min-height:90px;resize:vertical;box-sizing:border-box}
  #enquiry .wa-submit,#enquiry .email-submit{grid-column:1/-1!important;width:100%!important;height:54px;min-height:54px;border-radius:999px!important;display:flex;align-items:center;justify-content:center;padding:0 20px!important;box-sizing:border-box}
 }
-</style></head><body>
+</style>
+<style id="saltstayz-learnings">
+/* Saltstayz learnings: booking-first first screen, card badges, one-line amenities */
+/* Photo badges (rooms / banquet / wedding) */
+.photo-badge{position:absolute;top:12px;left:12px;z-index:4;background:linear-gradient(135deg,#dcbc7d,#c9a45c);color:#211806;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.35);pointer-events:none;white-space:nowrap}
+.exp article .photo-badge{top:14px;left:14px}
+.realphotos-wrap{position:relative}
+.realphotos-wrap .photo-badge{top:12px;left:12px}
+/* Hero reviews link: no invented rating, high-contrast glass pill */
+.hero-reviews{margin:18px 0 0!important}
+.hero-reviews a{display:inline-flex;align-items:center;gap:8px;background:rgba(7,26,21,.68);border:1px solid rgba(220,188,125,.85);color:#f7ead0;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:10px 18px;border-radius:999px;backdrop-filter:blur(6px)}
+.hero-reviews a span{color:#dcbc7d;font-size:15px}
+.hero-reviews a:hover,.hero-reviews a:focus-visible{background:#12362b;color:#fff;outline:2px solid #dcbc7d;outline-offset:2px}
+/* Room card: direct-booking badge + one-line amenities */
+.price-note.direct-badge{background:#12362b;color:#f7ead0;border-color:#12362b;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+.amen-line{font-size:14.5px!important;color:#3f3d35!important;line-height:1.5!important;margin:2px 0 18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.amen-line .amen-more{color:#8a6a2a;font-weight:700;white-space:nowrap}
+.card .card-body .btn{max-width:100%}
+/* Mobile audit: overflow + contrast */
+img,video,iframe{max-width:100%}
+h1,h2,h3,p,summary{overflow-wrap:break-word}
+.lead{color:#4f4e46}.dark .lead{color:#ddd6c2}
+.split p,.info,details p{color:#45433b}
+.card p{color:#4a4941}
+.stats span{color:#5d5a4f}
+.car-hint.dark-hint{color:#6f5f35}
+.eyebrow{color:#8a6a2a}.dark .eyebrow,.banquet .eyebrow{color:#dcbc7d}
+.bookbar label,.bookbar .field>span,.chip-label{color:#7a5f27}
+footer{color:#ddd6c2}
+@media(max-width:900px){
+ /* Shorter hero so booking card peeks into first screen */
+ .hero{min-height:68svh;padding:96px 18px 84px}
+ .hero h1{font-size:42px;margin:10px 0}
+ .hero .rule{margin:16px auto}
+ .hero p{font-size:14px;margin-bottom:20px}
+ .hero-cta{gap:10px}
+ .hero-cta .btn{min-width:0;flex:1 1 140px;max-width:190px;padding:13px 14px!important}
+ .hero-reviews{margin-top:14px!important}
+ .kicker{letter-spacing:.22em;font-size:10.5px}
+ .bookwrap{position:relative;z-index:6;margin-top:-40px;padding:0 14px 30px;background:linear-gradient(180deg,transparent 0,transparent 40px,#071a15 40px,#0d2b22 100%)}
+ .bookbar{box-shadow:0 24px 55px rgba(0,0,0,.5)}
+ section{padding:52px 6vw}
+ h2{font-size:32px}
+ .amen-line{font-size:14px!important}
+ .photo-badge{font-size:10.5px;padding:5px 10px;max-width:calc(100% - 84px);overflow:hidden;text-overflow:ellipsis}
+ .reel{flex-basis:58%}
+ .gallery img{height:190px}
+ .split img{height:340px;box-shadow:12px 12px 0 rgba(198,161,91,.25)}
+ .exp article{height:300px}
+}
+@media(max-width:380px){
+ .hero{min-height:66svh;padding-top:92px}
+ .hero h1{font-size:38px}
+ .hero-cta .btn{flex-basis:128px;font-size:11px;letter-spacing:.1em}
+ .amen-line{font-size:13.5px!important}
+}
+</style>
+</head><body>
 <!-- DUMMY MEDIA: hero video + Unsplash images are placeholders, replace with hotel's real photos/video. WhatsApp number below is hotel's listed phone, confirm WhatsApp enabled. -->
 <header class="top" id="top"><a class="logo" href="#"><b>THE BRIDGE</b><small>HOTEL • KANPUR</small></a><button class="menu" aria-label="Menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
 <nav><a href="#about">About</a><a href="#rooms">Rooms</a><a href="#banquet">Banquet</a><a href="#dining">Dining</a><a href="#gallery">Gallery</a><a href="#book">Contact</a><a class="btn" style="padding:11px 22px" href="#book">Book Now</a></nav></header>
@@ -242,7 +299,7 @@ section[id],div[id]{scroll-margin-top:84px}
 <source src="https://videos.pexels.com/video-files/3773486/3773486-hd_1920_1080_30fps.mp4" type="video/mp4"></video>
 <div class="in"><div class="kicker">★★★★ &nbsp;GT Road • Kanpur</div><h1>The Bridge Hotel</h1><div class="rule"></div>
 <p>Stay. Celebrate. Dine.</p>
-<div class="hero-cta"><a class="btn" href="#book">Book Your Stay</a><a class="btn ghost" href="tel:+919696755955">Call Hotel</a></div></div>
+<div class="hero-cta"><a class="btn" href="#book">Book Your Stay</a><a class="btn ghost" href="tel:+919696755955">Call Hotel</a></div><p class="hero-reviews"><a target="_blank" rel="noopener" href="https://www.google.com/search?q=The+Bridge+Hotel+Kanpur+reviews" aria-label="Read Google Reviews for The Bridge Hotel Kanpur"><span aria-hidden="true">&#9733;</span> Read Google Reviews</a></p></div>
 </div>
 <div class="bookwrap"><form class="bookbar" id="quickbook">
 <label>Check-in<input type="date" name="in" required></label>
@@ -260,7 +317,7 @@ section[id],div[id]{scroll-margin-top:84px}
 
 <div class="marquee"><div>Stay ✦ Weddings ✦ Banquets ✦ Brij of Spices ✦ GT Road Kanpur ✦ Stay ✦ Weddings ✦ Banquets ✦ Brij of Spices ✦ GT Road Kanpur ✦&nbsp;</div></div>
 <section><div class="wrap reveal"><div class="eyebrow">Experiences</div><h2>More than a stay</h2><p class="lead">Choose your occasion.</p><div class="exp">
-<article><img loading="lazy" src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=1200&auto=format&fit=crop"><div><h3>Weddings</h3><p>300 seated • 500 floating</p></div></article>
+<article><img loading="lazy" src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=1200&auto=format&fit=crop" alt="Weddings at The Bridge Hotel"><span class="photo-badge">Wedding dates open</span><div><h3>Weddings</h3><p>300 seated • 500 floating</p></div></article>
 <article><img loading="lazy" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1200&auto=format&fit=crop"><div><h3>Dining</h3><p>Brij of Spices multi-cuisine</p></div></article>
 <article><img loading="lazy" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1200&auto=format&fit=crop"><div><h3>Business Stay</h3><p>GT Road • near station</p></div></article>
 </div></div></section><section id="rooms" style="background:#fff"><div class="wrap reveal"><div class="eyebrow">Stay With Us</div><h2>Rooms &amp; Suites</h2>
@@ -269,7 +326,7 @@ section[id],div[id]{scroll-margin-top:84px}
 <section id="banquet" class="banquet"><div class="wrap reveal"><div class="eyebrow">Weddings &amp; Events</div><h2>Your celebration, beautifully hosted</h2>
 <p>Four halls. Main hall: 300 seated / 500 floating, bridal room, parking for 50 cars.</p>
 <div class="pills"><span>Weddings</span><span>Receptions</span><span>Engagements</span><span>Birthdays</span><span>Corporate Events</span><span>Family Functions</span></div>
-<div class="carousel banquet-car" data-carousel aria-label="Banquet photos">
+<div class="carousel banquet-car" data-carousel aria-label="Banquet photos"><span class="photo-badge">Wedding dates open</span>
 <div class="car-track">
 <img loading="lazy" src="https://thebridgehotel.in/img/banner1.jpg" alt="The Bridge Hotel banquet photo 1">
 <img loading="lazy" src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=1200&auto=format&fit=crop" alt="Wedding banquet hall">
@@ -306,12 +363,12 @@ section[id],div[id]{scroll-margin-top:84px}
 </div><p style="text-align:center;margin-top:22px"><a class="btn dark" href="#book">Enquire Now</a></p></div></section>
 <section id="wedding" class="dark"><div class="wrap reveal"><div class="eyebrow">Weddings at The Bridge</div><h2>Your date, our celebration</h2>
 <p class="lead">Main hall 300 seated / 500 floating • 4 banquet halls • bridal room • parking for 50 cars • power backup.</p>
-<div class="realphotos">
+<div class="realphotos-wrap"><span class="photo-badge">Wedding dates open</span><div class="realphotos">
 <img loading="lazy" src="https://thebridgehotel.in/img/banner1.jpg" alt="The Bridge Hotel">
 <img loading="lazy" src="https://thebridgehotel.in/img/banner2.jpg" alt="The Bridge Hotel">
 <img loading="lazy" src="https://thebridgehotel.in/img/banner3.jpg" alt="The Bridge Hotel">
 <img loading="lazy" src="https://thebridgehotel.in/img/banner4.jpg" alt="The Bridge Hotel">
-</div>
+</div></div>
 <p style="margin-top:22px"><a class="btn" href="#book" onclick="setType('Banquet / Wedding')">Check Your Wedding Date</a></p></div></section>
 <section id="book"><div class="wrap contact reveal"><div><div class="eyebrow">Book / Enquire</div><h2>Easy booking, one message</h2>
 <p class="info"><b>The Bridge Hotel</b><br>84/78, GT Road, Anwarganj, Jareeb Chowki,<br>Kanpur, Uttar Pradesh 208003<br><br>
@@ -359,10 +416,10 @@ const waLink=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 document.getElementById('wafloat').href=waLink('Hello The Bridge Hotel, I want to enquire about a booking.');
 const _wm=document.getElementById('wamobile');if(_wm)_wm.href=waLink('Hello The Bridge Hotel, I want to enquire about a booking.');
 const rooms=[
-['Executive Room',['photo-1611892440504-42a792e24d32','photo-1582719478250-c89cae4dc85b','photo-1578683010236-d716f9a3f461','photo-1445019980597-93fa8acb246c'],'Single & double occupancy.',['AC room','Wi-Fi in entire building','Safety deposit locker']],
-['Family Suite',['photo-1590490360182-c33d57733427','photo-1566073771259-6a8506099945','photo-1551882547-ff40c63fe5fa','photo-1571896349842-33c89424de2d'],'For families and wedding guests.',['AC suite','Wi-Fi in entire building','Safety deposit locker']]];
-function carouselHTML(imgs,label){return `<div class="carousel" data-carousel aria-label="${label} photos"><div class="car-track">${imgs.map((im,i)=>`<img loading="lazy" src="https://images.unsplash.com/${im}?q=80&w=1200&auto=format&fit=crop" alt="${label} photo ${i+1}">`).join('')}</div><button type="button" class="car-btn prev" aria-label="Previous photo">&#8249;</button><button type="button" class="car-btn next" aria-label="Next photo">&#8250;</button><div class="car-dots"></div><span class="car-count"></span></div><p class="car-hint dark-hint">Swipe to see more photos &middot; tap a photo to view</p>`}
-document.getElementById('roomcards').innerHTML=rooms.map(r=>`<article class="card">${carouselHTML(r[1],r[0])}<div class="card-body"><h3>${r[0]}</h3><span class="price-note">Price on enquiry</span><p>${r[2]}</p><ul>${r[3].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn dark" href="#book" onclick="setType('${r[0]}')">Enquire on WhatsApp</a></div></article>`).join('');
+['Executive Room',['photo-1611892440504-42a792e24d32','photo-1582719478250-c89cae4dc85b','photo-1578683010236-d716f9a3f461','photo-1445019980597-93fa8acb246c'],'Single & double occupancy.',['AC room','Free Wi-Fi','Room service','Safety deposit locker','24x7 front desk']],
+['Family Suite',['photo-1590490360182-c33d57733427','photo-1566073771259-6a8506099945','photo-1551882547-ff40c63fe5fa','photo-1571896349842-33c89424de2d'],'For families and wedding guests.',['AC suite','Free Wi-Fi','Room service','Safety deposit locker','Free parking']]];
+function carouselHTML(imgs,label,badge){return `<div class="carousel" data-carousel aria-label="${label} photos">${badge?`<span class="photo-badge">${badge}</span>`:''}<div class="car-track">${imgs.map((im,i)=>`<img loading="lazy" src="https://images.unsplash.com/${im}?q=80&w=1200&auto=format&fit=crop" alt="${label} photo ${i+1}">`).join('')}</div><button type="button" class="car-btn prev" aria-label="Previous photo">&#8249;</button><button type="button" class="car-btn next" aria-label="Next photo">&#8250;</button><div class="car-dots"></div><span class="car-count"></span></div><p class="car-hint dark-hint">Swipe to see more photos &middot; tap a photo to view</p>`}
+document.getElementById('roomcards').innerHTML=rooms.map(r=>{var top=r[3].slice(0,3),extra=r[3].length-top.length;return `<article class="card">${carouselHTML(r[1],r[0],'Check-in 12 noon')}<div class="card-body"><h3>${r[0]}</h3><span class="price-note direct-badge">Direct booking enquiry</span><p>${r[2]}</p><p class="amen-line" title="${r[3].join(', ')}">${top.join(' &middot; ')}${extra?` <span class="amen-more">+${extra} more</span>`:''}</p><a class="btn dark" href="#book" onclick="setType('${r[0]}')">Enquire on WhatsApp</a></div></article>`}).join('');
 const oldGal=['https://thebridgehotel.in/img/banner1.jpg','https://thebridgehotel.in/img/banner2.jpg','https://thebridgehotel.in/img/banner3.jpg','https://thebridgehotel.in/img/banner4.jpg'];
 const gal=['photo-1566073771259-6a8506099945','photo-1519167758481-83f550bb49b3','photo-1611892440504-42a792e24d32','photo-1414235077428-338989a2e8c0','photo-1551882547-ff40c63fe5fa','photo-1582719478250-c89cae4dc85b','photo-1578683010236-d716f9a3f461','photo-1445019980597-93fa8acb246c'];
 document.getElementById('gal').innerHTML=oldGal.map(g=>`<img loading="lazy" src="${g}" alt="The Bridge Hotel photo" onclick="openLb(this.src)">`).join('')+gal.map(g=>`<img loading="lazy" src="https://images.unsplash.com/${g}?q=80&w=1000&auto=format&fit=crop" alt="Hotel photo" onclick="openLb(this.src)">`).join('');
