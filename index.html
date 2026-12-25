@@ -188,6 +188,23 @@ section[id],div[id]{scroll-margin-top:84px}
  footer{padding-bottom:96px}
 }
 @media(prefers-reduced-motion:reduce){.wa{animation:none}}
+</style>
+<style id="enquiry-mobile-fix">
+/* Enquiry form mobile: single column, dates equal halves.
+   Root cause of narrow fields: form was 1fr on mobile but .chipfield kept
+   grid-column:span 2, creating an implicit second column that squeezed
+   name/date/textarea into a narrow first column. */
+@media(max-width:900px){
+ #enquiry{display:grid!important;grid-template-columns:1fr 1fr!important;gap:14px;width:100%}
+ #enquiry>*{min-width:0!important;max-width:100%;box-sizing:border-box}
+ #enquiry>input[name=name],#enquiry>input[name=phone]{grid-column:1/-1!important;width:100%!important}
+ #enquiry>label{grid-column:auto!important;width:100%}
+ #enquiry>label input[type=date]{width:100%!important;min-width:0;box-sizing:border-box}
+ #enquiry .chipfield{grid-column:1/-1!important;width:100%}
+ #enquiry .guests-input{width:100%!important}
+ #enquiry textarea{grid-column:1/-1!important;width:100%!important;height:90px;min-height:90px;resize:vertical;box-sizing:border-box}
+ #enquiry .wa-submit,#enquiry .email-submit{grid-column:1/-1!important;width:100%!important;height:54px;min-height:54px;border-radius:999px!important;display:flex;align-items:center;justify-content:center;padding:0 20px!important;box-sizing:border-box}
+}
 </style></head><body>
 <!-- DUMMY MEDIA: hero video + Unsplash images are placeholders, replace with hotel's real photos/video. WhatsApp number below is hotel's listed phone, confirm WhatsApp enabled. -->
 <header class="top" id="top"><a class="logo" href="#"><b>THE BRIDGE</b><small>HOTEL • KANPUR</small></a><button class="menu" aria-label="Menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
