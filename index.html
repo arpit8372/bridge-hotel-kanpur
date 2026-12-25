@@ -118,6 +118,7 @@ body{background:linear-gradient(#faf6ec,#f3ead8)}
 footer{background:var(--g2);border-top:2px solid var(--gold)}
 .bookbar{border-top:4px solid var(--gold)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.btn.dark{color:#f7ead0!important}
 </style><style id="mobile-fix">
 section[id],div[id]{scroll-margin-top:84px}
 .top{background:rgba(7,26,21,.97);z-index:90;box-shadow:0 6px 24px rgba(0,0,0,.22)}
@@ -125,7 +126,7 @@ section[id],div[id]{scroll-margin-top:84px}
 .hero:after{background:linear-gradient(180deg,rgba(7,26,21,.42),rgba(7,26,21,.12) 45%,rgba(7,26,21,.62))}
 .bookbar label{padding:10px 14px}
 .bookbar input[type=date]{height:30px;font-size:15px;color:var(--ink);-webkit-appearance:none;appearance:none}
-.bookbar select{height:30px;font-size:15px;text-overflow:ellipsis}
+.bookbar select{height:34px;font-size:16px;color:#12362b;background:#fff;appearance:auto;-webkit-appearance:menulist}
 .amen svg{width:30px;height:30px;color:#a9823f;display:block;margin:0 auto 8px}
 @media(max-width:900px){
  .bookbar{grid-template-columns:1fr 1fr}
@@ -139,6 +140,7 @@ section[id],div[id]{scroll-margin-top:84px}
  form{grid-template-columns:1fr}form textarea,form .full{grid-column:span 1}
 }
 @media(max-width:380px){.amen{grid-template-columns:repeat(3,1fr)}.amen b{font-size:11.5px}}
+.btn.dark{color:#f7ead0!important}
 </style></head><body>
 <!-- DUMMY MEDIA: hero video + Unsplash images are placeholders, replace with hotel's real photos/video. WhatsApp number below is hotel's listed phone, confirm WhatsApp enabled. -->
 <header class="top" id="top"><a class="logo" href="#"><b>THE BRIDGE</b><small>HOTEL • KANPUR</small></a><button class="menu" aria-label="Menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
