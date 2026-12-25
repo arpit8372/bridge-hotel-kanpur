@@ -118,6 +118,27 @@ body{background:linear-gradient(#faf6ec,#f3ead8)}
 footer{background:var(--g2);border-top:2px solid var(--gold)}
 .bookbar{border-top:4px solid var(--gold)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style><style id="mobile-fix">
+section[id],div[id]{scroll-margin-top:84px}
+.top{background:rgba(7,26,21,.97);z-index:90;box-shadow:0 6px 24px rgba(0,0,0,.22)}
+.hero video{filter:brightness(1.28) saturate(1.12)}
+.hero:after{background:linear-gradient(180deg,rgba(7,26,21,.42),rgba(7,26,21,.12) 45%,rgba(7,26,21,.62))}
+.bookbar label{padding:10px 14px}
+.bookbar input[type=date]{height:30px;font-size:15px;color:var(--ink);-webkit-appearance:none;appearance:none}
+.bookbar select{height:30px;font-size:15px;text-overflow:ellipsis}
+.amen svg{width:30px;height:30px;color:#a9823f;display:block;margin:0 auto 8px}
+@media(max-width:900px){
+ .bookbar{grid-template-columns:1fr 1fr}
+ .bookbar label:nth-child(3),.bookbar label:nth-child(4){grid-column:span 2;border-right:0;border-top:1px solid #e6ddc9}
+ .bookbar select{width:100%}
+ .amen{grid-template-columns:repeat(3,1fr);gap:10px}
+ .amen div{padding:16px 6px}
+ .amen svg{width:26px;height:26px}
+ .amen b{font-size:12.5px;line-height:1.25;display:block}
+ .wa{display:none!important}
+ form{grid-template-columns:1fr}form textarea,form .full{grid-column:span 1}
+}
+@media(max-width:380px){.amen{grid-template-columns:repeat(3,1fr)}.amen b{font-size:11.5px}}
 </style></head><body>
 <!-- DUMMY MEDIA: hero video + Unsplash images are placeholders, replace with hotel's real photos/video. WhatsApp number below is hotel's listed phone, confirm WhatsApp enabled. -->
 <header class="top" id="top"><a class="logo" href="#"><b>THE BRIDGE</b><small>HOTEL • KANPUR</small></a><button class="menu" aria-label="Menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
@@ -129,7 +150,7 @@ footer{background:var(--g2);border-top:2px solid var(--gold)}
 <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=1600&auto=format&fit=crop" alt="">
 <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1600&auto=format&fit=crop" alt="">
 </div>
-<video autoplay muted loop playsinline preload="auto" poster="https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1600&auto=format&fit=crop">
+<video autoplay muted loop playsinline preload="auto" poster="https://images.unsplash.com/photo-1571896349842-33c89424de2d?q=80&w=1600&auto=format&fit=crop">
 <source src="https://videos.pexels.com/video-files/3773486/3773486-hd_1920_1080_30fps.mp4" type="video/mp4"></video>
 <div class="in"><div class="kicker">★★★★ &nbsp;GT Road • Kanpur</div><h1>The Bridge Hotel</h1><div class="rule"></div>
 <p>Stay. Celebrate. Dine.</p>
@@ -169,9 +190,9 @@ footer{background:var(--g2);border-top:2px solid var(--gold)}
 
 <section style="padding-top:20px"><div class="wrap reveal"><div class="eyebrow">Amenities</div><h2>Everything you need</h2><p class="lead"></p>
 <div class="amen">
-<div><i>🛏️</i><b>AC Rooms</b></div><div><i>📶</i><b>Free Wi-Fi</b></div><div><i>🍽️</i><b>Restaurant</b></div><div><i>🥂</i><b>Bar &amp; Lounge</b></div>
-<div><i>💆</i><b>Spa</b></div><div><i>🏋️</i><b>Gym</b></div><div><i>🏊</i><b>Swimming Pool</b></div><div><i>🎬</i><b>Multiplex</b></div>
-<div><i>🎉</i><b>4 Banquet Halls</b></div><div><i>🚗</i><b>Free Parking</b></div><div><i>🛎️</i><b>24×7 Front Desk</b></div><div><i>🧺</i><b>Laundry</b></div><div><i>🪩</i><b>Disco</b></div><div><i>🔐</i><b>Safety Locker</b></div><div><i>👰</i><b>Bridal Room</b></div><div><i>⚡</i><b>Power Backup</b></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a2 2 0 012-2h14a2 2 0 012 2v6M3 18h18M3 21v-3m18 3v-3M6 10V7a2 2 0 012-2h8a2 2 0 012 2v3"/></svg><b>AC Rooms</b></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12a10 10 0 0114 0M8.5 15.5a5 5 0 017 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/></svg><b>Free Wi-Fi</b></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M4 3v4a3 3 0 006 0V3M7 11v10M17 3c-2 0-3 3-3 6 0 2 1 3 3 3v9M17 3v18"/></svg><b>Restaurant</b></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l-6 8zM12 11v8M8 21h8M12 11l-6-8M18 3l-6 8"/></svg><b>Bar &amp; Lounge</b></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-5-3-8-7-8-12 4 0 7 2 8 5 1-3 4-5 8-5 0 5-3 9-8 12zM12 14V6"/></svg><b>Spa</b></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8v8M17 8v8M4 10v4M20 10v4M7 12h10"/></svg><b>Gym</b></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 21c2-2 4-2 6 0s4 2 6 0 4-2 6 0M8 14l4-6 3 3M15 6h4v6"/></svg><b>Swimming Pool</b></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M8 6l2 4M14 6l2 4"/></svg><b>Multiplex</b></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6M4 21h16"/></svg><b>4 Banquet Halls</b></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M10 17V7h4a3 3 0 010 6h-4"/></svg><b>Free Parking</b></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16M6 18a6 6 0 0112 0M12 12V9M10 9h4M3 21h18"/></svg><b>24×7 Front Desk</b></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 6h.01M11 6h.01"/></svg><b>Laundry</b></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 6V3M5 13h14M12 6v14M7 8c3 2 7 2 10 0M7 18c3-2 7-2 10 0"/></svg><b>Disco</b></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/><circle cx="12" cy="15" r="1.5"/></svg><b>Safety Locker</b></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-4-4-8-7-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 4-4 7-8 11z"/></svg><b>Bridal Room</b></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L5 13h6l-1 9 8-11h-6z"/></svg><b>Power Backup</b></div>
 </div></div></section>
 
 <section id="gallery" class="dark"><div class="wrap reveal"><div class="eyebrow">Gallery</div><h2>Moments at The Bridge</h2>
@@ -239,4 +260,8 @@ return `Hello The Bridge Hotel,\nName: ${f.get('name')}\nPhone: ${f.get('phone')
 document.getElementById('enquiry').addEventListener('submit',e=>{e.preventDefault();open(waLink(enquiryText()),'_blank')});
 document.getElementById('mailbtn').addEventListener('click',()=>{location.href=`mailto:thebridge.knp@gmail.com?subject=${encodeURIComponent('Website Booking Enquiry')}&body=${encodeURIComponent(enquiryText())}`});
 </script><!-- Details sourced 2026-12-25 from thebridgehotel.in (rooms Executive/Family Suite single-double, Brij of Spices, disco, check-in 12/check-out 10, Wi-Fi, locker, address/phones, distances) and WeddingBazaar listing (300 seated/500 floating, 5600 sqft, 50 parking, bridal room, power backup). No prices invented. -->
-</body></html>
+<script>
+(function(){var fmt=function(d){return d.toISOString().slice(0,10)};var t=new Date(),tm=new Date(Date.now()+864e5);
+document.querySelectorAll('input[type=date][name=in]').forEach(function(i){if(!i.value)i.value=fmt(t);i.min=fmt(t)});
+document.querySelectorAll('input[type=date][name=out]').forEach(function(i){if(!i.value)i.value=fmt(tm);i.min=fmt(tm)});})();
+</script></body></html>
