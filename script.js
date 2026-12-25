@@ -106,3 +106,5 @@ document.querySelectorAll('.reel').forEach(function(card){var v=card.querySelect
 
 // restore booking type chosen on another page
 try{var _bt=sessionStorage.getItem('bookingType');if(_bt&&document.getElementById('type'))setType(_bt);}catch(e){}
+
+setTimeout(function(){var h=document.querySelector(".hero");if(h)h.classList.add("hide-text")},5000);

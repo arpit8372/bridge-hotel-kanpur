@@ -419,3 +419,5 @@ nav a.active{color:#a9823f!important;font-weight:600}
 @media(max-width:900px){.page-hero{padding:128px 20px 42px}}
 
 .hero .kicker{color:#fff!important;font-weight:700;text-shadow:0 2px 14px rgba(0,0,0,.65),0 1px 3px rgba(0,0,0,.8)}
+.hero .kicker,.hero h1,.hero .rule,.hero .in>p{transition:opacity 1.2s ease,transform 1.2s ease}
+.hero.hide-text .kicker,.hero.hide-text h1,.hero.hide-text .rule,.hero.hide-text .in>p{opacity:0;transform:translateY(-18px);pointer-events:none}
