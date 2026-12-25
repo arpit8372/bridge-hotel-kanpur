@@ -13,10 +13,10 @@ hero.addEventListener('mouseleave',()=>hero.querySelector('.in').style.transform
 document.getElementById('particles').innerHTML=Array.from({length:36},()=>`<i style="left:${Math.random()*100}%;animation-duration:${7+Math.random()*9}s;animation-delay:${-Math.random()*10}s"></i>`).join('');
 document.querySelectorAll('.card,.amen div').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.transform=`perspective(800px) rotateY(${((e.clientX-r.left)/r.width-.5)*8}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*8}deg) translateY(-6px)`});c.addEventListener('mouseleave',()=>c.style.transform='')});
 const vid=document.querySelector('.hero video');vid&&vid.play().catch(()=>{vid.style.display='none'});
-addEventListener('scroll',()=>{const y=scrollY;if(y<innerHeight){hero.querySelector('.bg').style.translate=`0 ${y*.25}px`;if(vid)vid.style.translate=`0 ${y*.18}px`}},{passive:true});
+addEventListener('scroll',()=>{const y=scrollY;if(y<innerHeight){if(vid)vid.style.translate=`0 ${y*.18}px`}},{passive:true});
 </script>
 <style>
-:root{--g:#0e2f26;--g2:#081f19;--gold:#c6a15b;--gold2:#e9d3a0;--cream:#f7f1e5;--ink:#2b2b26}
+:root{--g:#12362b;--g2:#071a15;--gold:#c9a45c;--gold2:#eed9a8;--cream:#faf6ec;--ink:#26241f;--wine:#6d2e35}
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:Jost,sans-serif;color:var(--ink);background:var(--cream);padding-bottom:0}
 h1,h2,h3{font-family:'Playfair Display',serif}img{max-width:100%;display:block}a{text-decoration:none;color:inherit}
 .top{position:fixed;inset:0 0 auto;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;color:#fff;transition:.3s}
@@ -61,10 +61,6 @@ footer{background:var(--g2);color:#cfc9b8;text-align:center;padding:56px 20px 11
 .mobilebar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:65}.mobilebar a{padding:16px;text-align:center;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:13px}.mobilebar a:first-child{background:var(--gold);color:#1d1608}.mobilebar a:last-child{background:#128c4b;color:#fff}.wa{bottom:76px}}
 
 /* AUDIT UPGRADE: Taj/Leela/ITC/Aman/FourSeasons/Marriott patterns */
-.hero .bg{animation:kenburns 22s ease-in-out infinite alternate;transform:scale(1.08)}
-@keyframes kenburns{from{transform:scale(1.08) translate(0,0)}to{transform:scale(1.22) translate(-2%,2%)}}
-.hero video{animation:vidzoom 18s ease-in-out infinite alternate}
-@keyframes vidzoom{from{transform:scale(1)}to{transform:scale(1.12)}}
 .hero .glow{position:absolute;inset:0;z-index:1;background:radial-gradient(circle at var(--mx,50%) var(--my,40%),rgba(233,211,160,.35),transparent 42%);pointer-events:none;transition:.2s}
 .particles{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
 .particles i{position:absolute;bottom:-10px;width:5px;height:5px;border-radius:50%;background:var(--gold2);opacity:.7;animation:rise linear infinite}
@@ -83,50 +79,95 @@ footer{background:var(--g2);color:#cfc9b8;text-align:center;padding:56px 20px 11
 .exp{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.exp article{position:relative;height:380px;overflow:hidden;color:#fff}.exp img{height:100%;width:100%;object-fit:cover;transition:.7s}.exp article:hover img{transform:scale(1.1)}.exp div{position:absolute;inset:auto 0 0;padding:28px;background:linear-gradient(transparent,rgba(0,0,0,.85))}.exp h3{font-size:28px}
 .tabs{display:flex;gap:8px;justify-content:center;margin-bottom:22px;flex-wrap:wrap}.tabs button{padding:11px 22px;border:1px solid var(--gold);background:transparent;cursor:pointer;letter-spacing:.1em;text-transform:uppercase;font-family:inherit}.tabs button.on{background:var(--gold)}
 @media(max-width:900px){.exp{grid-template-columns:1fr}.scrollcue{display:none}.direct{bottom:250px;width:92vw;text-align:center}}
+
+/* MOBILE HERO FIX 2026-12-25 */
+.hero{min-height:100svh;padding:110px 20px 90px}
+.hero .slides{position:absolute;inset:0}
+.hero .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:crossfade 18s infinite}
+.hero .slides img:nth-child(2){animation-delay:6s}.hero .slides img:nth-child(3){animation-delay:12s}
+@keyframes crossfade{0%{opacity:0}8%{opacity:1}33%{opacity:1}41%{opacity:0}100%{opacity:0}}
+.hero video{z-index:1}.hero:after{z-index:2}.hero .in{z-index:3}
+.hero p{font-size:17px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:28px}
+.bookwrap{background:var(--g2);padding:0 4vw 34px;margin-top:-1px}
+.bookbar{position:relative;left:auto;transform:none;bottom:auto;width:min(1060px,100%);margin:0 auto}
+.direct{position:static;transform:none;text-align:center;margin-top:16px}
+.scrollcue{display:none}
+@media(max-width:900px){
+.hero{min-height:100svh;padding:100px 18px 70px}
+.hero h1{font-size:44px}
+.kicker{font-size:11px;letter-spacing:.3em}
+.hero .btn{width:min(320px,86vw);padding:16px}
+.bookwrap{padding:18px 4vw 28px}
+.bookbar{grid-template-columns:1fr 1fr}
+.wa{bottom:88px;right:16px;width:54px;height:54px}
+body{padding-bottom:52px}
+section{padding:56px 6vw}
+.lead{margin-bottom:32px}
+}
+
+/* PREMIUM PALETTE REFINE */
+body{background:linear-gradient(#faf6ec,#f3ead8)}
+.top.scrolled{background:rgba(7,26,21,.97);border-bottom:1px solid rgba(201,164,92,.35)}
+.btn{background:linear-gradient(135deg,#dcbc7d,#c9a45c);color:#211806;box-shadow:0 12px 28px rgba(201,164,92,.35)}
+.btn:hover{background:var(--g);color:#fff}
+.hero:after{background:linear-gradient(180deg,rgba(7,26,21,.55),rgba(7,26,21,.25) 45%,rgba(7,26,21,.82))}
+.card,.amen div,details{border:1px solid #eadfc6}
+.eyebrow{color:#a9823f}
+.marquee{background:linear-gradient(90deg,#b98f45,#dcbc7d,#b98f45)}
+.dark{background:radial-gradient(1000px 500px at 50% 0,#174033,var(--g2))}
+footer{background:var(--g2);border-top:2px solid var(--gold)}
+.bookbar{border-top:4px solid var(--gold)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <!-- DUMMY MEDIA: hero video + Unsplash images are placeholders, replace with hotel's real photos/video. WhatsApp number below is hotel's listed phone, confirm WhatsApp enabled. -->
 <header class="top" id="top"><a class="logo" href="#"><b>THE BRIDGE</b><small>HOTEL • KANPUR</small></a><button class="menu" aria-label="Menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
 <nav><a href="#about">About</a><a href="#rooms">Rooms</a><a href="#banquet">Banquet</a><a href="#dining">Dining</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a><a class="btn" style="padding:11px 22px" href="#book">Book Now</a></nav></header>
 
-<div class="hero" id="hero"><div class="bg"></div><div class="glow"></div><div class="particles" id="particles"></div>
-<video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1600&auto=format&fit=crop">
-<source src="https://cdn.coverr.co/videos/coverr-luxury-hotel-lobby-5244/1080p.mp4" type="video/mp4"></video>
+<div class="hero" id="hero">
+<div class="slides" aria-hidden="true">
+<img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1600&auto=format&fit=crop" alt="">
+<img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=1600&auto=format&fit=crop" alt="">
+<img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1600&auto=format&fit=crop" alt="">
+</div>
+<video autoplay muted loop playsinline preload="auto" poster="https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1600&auto=format&fit=crop">
+<source src="https://videos.pexels.com/video-files/3773486/3773486-hd_1920_1080_30fps.mp4" type="video/mp4"></video>
 <div class="in"><div class="kicker">★★★★ &nbsp;GT Road • Kanpur</div><h1>The Bridge Hotel</h1><div class="rule"></div>
-<p>A 4-star business hotel in the heart of Kanpur — comfortable AC rooms, grand banquet halls, multi-cuisine dining and warm hospitality, minutes from the railway station.</p>
-<a class="btn" href="#book">Book Your Stay</a> <a class="btn ghost" href="#banquet">Plan Your Wedding</a></div>
-<div class="direct">Book direct on WhatsApp — best rate confirmed by hotel</div><div class="scrollcue">SCROLL ↓</div><form class="bookbar" id="quickbook">
+<p>Stay. Celebrate. Dine.</p>
+<a class="btn" href="#book">Book Your Stay</a></div>
+</div>
+<div class="bookwrap"><form class="bookbar" id="quickbook">
 <label>Check-in<input type="date" name="in" required></label>
 <label>Check-out<input type="date" name="out" required></label>
 <label>Guests<select name="guests"><option>1 Guest</option><option selected>2 Guests</option><option>3 Guests</option><option>4+ Guests</option></select></label>
 <label>Room<select name="room"><option>Executive Room</option><option>Family Suite</option><option>Banquet / Wedding</option></select></label>
-<button class="btn" type="submit">Check Availability</button></form></div>
+<button class="btn" type="submit">Check Availability</button></form>
+<p class="direct">Book direct on WhatsApp</p></div>
 
 <section id="about"><div class="wrap split reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?q=80&w=1400&auto=format&fit=crop" alt="Hotel lobby">
 <div><div class="eyebrow">Welcome</div><h2>Hospitality, the Bridge way</h2>
-<p>Located at 84/78, GT Road, next to City Club, The Bridge Hotel is a 4-star business hotel centrally placed in Kanpur — about 3 km from Central Railway Station, 1 km from the main bus station and 3 km from Z Square Mall.</p>
-<p>Business travellers, families and wedding guests choose us for comfortable rooms, celebration spaces and a team that looks after every detail.</p>
+<p>84/78, GT Road, next to City Club — 3 km from Central Railway Station, 1 km from the bus station.</p>
+<p>Comfortable rooms and celebration spaces for business, family and weddings.</p>
 <div class="stats"><div><b>4★</b><span>Business Hotel</span></div><div><b>4</b><span>Banquet Halls</span></div><div><b>3 km</b><span>Railway Station</span></div><div><b>24×7</b><span>Front Desk</span></div></div></div></div></section>
 
 <div class="marquee"><div>Stay ✦ Weddings ✦ Banquets ✦ Brij of Spices ✦ GT Road Kanpur ✦ Stay ✦ Weddings ✦ Banquets ✦ Brij of Spices ✦ GT Road Kanpur ✦&nbsp;</div></div>
-<section><div class="wrap reveal"><div class="eyebrow">Experiences</div><h2>More than a stay</h2><p class="lead">Like Taj/Leela experience-led pages — choose your occasion, we handle the rest.</p><div class="exp">
+<section><div class="wrap reveal"><div class="eyebrow">Experiences</div><h2>More than a stay</h2><p class="lead">Choose your occasion.</p><div class="exp">
 <article><img loading="lazy" src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=1200&auto=format&fit=crop"><div><h3>Weddings</h3><p>300 seated • 500 floating</p></div></article>
 <article><img loading="lazy" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1200&auto=format&fit=crop"><div><h3>Dining</h3><p>Brij of Spices multi-cuisine</p></div></article>
 <article><img loading="lazy" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1200&auto=format&fit=crop"><div><h3>Business Stay</h3><p>GT Road • near station</p></div></article>
 </div></div></section><section id="rooms" style="background:#fff"><div class="wrap reveal"><div class="eyebrow">Stay With Us</div><h2>Rooms &amp; Suites</h2>
-<p class="lead">AC rooms with Wi-Fi, flat-screen TV and room service. Tap enquire — we confirm availability and best rate on WhatsApp, no advance needed to ask.</p><div class="cards" id="roomcards"></div></div></section>
+<p class="lead">AC rooms with Wi-Fi and room service. Enquire on WhatsApp for availability and rate.</p><div class="cards" id="roomcards"></div></div></section>
 
 <section id="banquet" class="banquet"><div class="wrap reveal"><div class="eyebrow">Weddings &amp; Events</div><h2>Your celebration, beautifully hosted</h2>
-<p>Four banquet halls for weddings, receptions and family functions. The main hall hosts up to 300 guests seated and 500 floating (approx. 5,600 sq ft), with bridal room, power backup and parking for 50 cars.</p>
+<p>Four halls. Main hall: 300 seated / 500 floating, bridal room, parking for 50 cars.</p>
 <div class="pills"><span>Weddings</span><span>Receptions</span><span>Engagements</span><span>Birthdays</span><span>Corporate Events</span><span>Family Functions</span></div>
 <a class="btn" href="#book" onclick="setType('Banquet / Wedding')">Check Your Date</a></div></section>
 
 <section id="dining"><div class="wrap split reveal"><div><div class="eyebrow">Dining</div><h2>Brij of Spices — our multi-cuisine restaurant</h2>
-<p>Brij of Spices, the hotel's multi-cuisine restaurant, serves family meals, celebration menus and in-room dining — tell us your guest count and preferences, we will plan the menu with you.</p>
-<p>Evenings at the disco & bar lounge, and banquet catering for your special day.</p><a class="btn dark" href="#book" onclick="setType('Dining')">Reserve a Table</a></div>
+<p>Family meals, celebration menus and in-room dining.</p>
+<p>Plus disco & bar lounge.</p><a class="btn dark" href="#book" onclick="setType('Dining')">Reserve a Table</a></div>
 <img loading="lazy" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1400&auto=format&fit=crop" alt="Restaurant dining"></div></section>
 
-<section style="padding-top:20px"><div class="wrap reveal"><div class="eyebrow">Amenities</div><h2>Everything you need</h2><p class="lead">Facilities as listed for the property — confirm current availability with our team.</p>
+<section style="padding-top:20px"><div class="wrap reveal"><div class="eyebrow">Amenities</div><h2>Everything you need</h2><p class="lead"></p>
 <div class="amen">
 <div><i>🛏️</i><b>AC Rooms</b></div><div><i>📶</i><b>Free Wi-Fi</b></div><div><i>🍽️</i><b>Restaurant</b></div><div><i>🥂</i><b>Bar &amp; Lounge</b></div>
 <div><i>💆</i><b>Spa</b></div><div><i>🏋️</i><b>Gym</b></div><div><i>🏊</i><b>Swimming Pool</b></div><div><i>🎬</i><b>Multiplex</b></div>
@@ -134,13 +175,13 @@ footer{background:var(--g2);color:#cfc9b8;text-align:center;padding:56px 20px 11
 </div></div></section>
 
 <section id="gallery" class="dark"><div class="wrap reveal"><div class="eyebrow">Gallery</div><h2>Moments at The Bridge</h2>
-<p class="lead">Tap any photo to view. (First photos are from the hotel's previous website; remaining imagery is placeholder.)</p><div class="gallery" id="gal"></div></div></section>
+<p class="lead">Tap any photo to view.</p><div class="gallery" id="gal"></div></div></section>
 
 <section id="book"><div class="wrap contact reveal"><div><div class="eyebrow">Book / Enquire</div><h2>Easy booking, one message</h2>
 <p class="info"><b>The Bridge Hotel</b><br>84/78, GT Road, Anwarganj, Jareeb Chowki,<br>Kanpur, Uttar Pradesh 208003<br><br>
 <b>Call</b><br><a href="tel:+919696755955">+91 96967 55955</a> • <a href="tel:+918052955855">+91 80529 55855</a><br><br>
 <b>Email</b><br><a href="mailto:thebridge.knp@gmail.com">thebridge.knp@gmail.com</a><br><br>
-Fill the form — it opens WhatsApp with your details ready. Prefer email? Use the email button.</p></div>
+Form opens WhatsApp with your details ready.</p></div>
 <div class="tabs"><button type="button" class="on" onclick="tabType(this,'Executive Room')">Rooms</button><button type="button" onclick="tabType(this,'Banquet / Wedding')">Banquet</button><button type="button" onclick="tabType(this,'Dining')">Dining</button></div><form id="enquiry">
 <input required name="name" placeholder="Your name"><input required name="phone" type="tel" placeholder="Phone / WhatsApp">
 <label style="font-size:12px;letter-spacing:.1em">CHECK-IN<input type="date" name="in"></label>
@@ -153,7 +194,7 @@ Fill the form — it opens WhatsApp with your details ready. Prefer email? Use t
 </form></div></section>
 
 <section style="padding-top:10px"><div class="wrap reveal"><div class="eyebrow">Find Us</div><h2>In the heart of Kanpur</h2>
-<p class="lead">GT Road, Anwarganj — 3 km from Kanpur Central Railway Station, 1 km from main bus station, 10 km from Kanpur Airport.</p>
+<p class="lead">3 km from Kanpur Central station.</p>
 <iframe class="map" loading="lazy" title="The Bridge Hotel location map" src="https://www.google.com/maps?q=The+Bridge+Hotel+84%2F78+GT+Road+Kanpur+208003&output=embed"></iframe>
 <p style="text-align:center;margin-top:18px"><a class="btn dark" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=The+Bridge+Hotel+84/78+GT+Road+Kanpur+208003">Get Directions</a></p></div></section>
 
@@ -178,8 +219,8 @@ const waLink=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 document.getElementById('wafloat').href=waLink('Hello The Bridge Hotel, I want to enquire about a booking.');
 document.getElementById('wamobile').href=waLink('Hello The Bridge Hotel, I want to enquire about a booking.');
 const rooms=[
-['Executive Room','photo-1611892440504-42a792e24d32','Executive rooms on single & double occupancy — cozy and affordable accommodation, as the hotel describes it.',['AC room','Wi-Fi in entire building','Safety deposit locker']],
-['Family Suite','photo-1590490360182-c33d57733427','Family Suite on single & double occupancy for families and wedding guests.',['AC suite','Wi-Fi in entire building','Safety deposit locker']]];
+['Executive Room','photo-1611892440504-42a792e24d32','Single & double occupancy.',['AC room','Wi-Fi in entire building','Safety deposit locker']],
+['Family Suite','photo-1590490360182-c33d57733427','For families and wedding guests.',['AC suite','Wi-Fi in entire building','Safety deposit locker']]];
 document.getElementById('roomcards').innerHTML=rooms.map(r=>`<article class="card"><img loading="lazy" src="https://images.unsplash.com/${r[1]}?q=80&w=1200&auto=format&fit=crop" alt="${r[0]}"><div><h3>${r[0]}</h3><p>${r[2]}</p><ul>${r[3].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn dark" href="#book" onclick="setType('${r[0]}')">Enquire on WhatsApp</a></div></article>`).join('');
 const oldGal=['https://thebridgehotel.in/img/banner1.jpg','https://thebridgehotel.in/img/banner2.jpg','https://thebridgehotel.in/img/banner3.jpg','https://thebridgehotel.in/img/banner4.jpg'];
 const gal=['photo-1566073771259-6a8506099945','photo-1519167758481-83f550bb49b3','photo-1611892440504-42a792e24d32','photo-1414235077428-338989a2e8c0','photo-1551882547-ff40c63fe5fa','photo-1582719478250-c89cae4dc85b','photo-1578683010236-d716f9a3f461','photo-1445019980597-93fa8acb246c'];
