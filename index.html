@@ -134,6 +134,28 @@ form .chipfield{grid-column:span 2}
 .wa{color:#fff!important}
 #enquiry button[type=submit]{background:#128c4b!important;color:#fff!important;font-weight:700}
 @media(max-width:900px){.chip{flex:1 1 auto;padding:12px 10px;font-size:15px}}
+
+/* reels + offers + wedding */
+.reels{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 16px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.reels::-webkit-scrollbar{display:none}
+.reel{position:relative;flex:0 0 62%;max-width:250px;aspect-ratio:9/16;border-radius:20px;overflow:hidden;scroll-snap-align:start;background:#071a15;border:1px solid rgba(220,188,125,.45);box-shadow:0 16px 36px rgba(7,26,21,.28);cursor:pointer}
+@media(min-width:700px){.reel{flex-basis:230px}}
+.reel video{width:100%;height:100%;object-fit:cover;display:block}
+.reel .shade{position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,rgba(7,26,21,.88));pointer-events:none}
+.reel .tag{position:absolute;left:14px;bottom:14px;color:#fff;font-weight:700;letter-spacing:.04em}
+.reel .tag small{display:block;color:#dcbc7d;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:11px;margin-bottom:3px}
+.reel .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(7,26,21,.55);border:1.5px solid #dcbc7d;display:flex;align-items:center;justify-content:center;transition:opacity .25s}
+.reel .play svg{width:22px;height:22px;fill:#f7ead0;margin-left:3px}
+.reel.playing .play{opacity:0}
+.offergrid{display:grid;gap:14px}
+@media(min-width:700px){.offergrid{grid-template-columns:repeat(3,1fr)}}
+.offer{background:linear-gradient(160deg,#12362b,#071a15);color:#f7ead0;border:1px solid rgba(220,188,125,.5);border-radius:20px;padding:24px}
+.offer h3{color:#dcbc7d;margin:0 0 8px}
+.offer p{margin:0;color:#e8e2d2;line-height:1.55}
+.price-note{display:inline-block;background:#f3e8cf;color:#12362b;font-weight:700;border:1px solid #dcbc7d;border-radius:999px;padding:6px 14px;margin:4px 0 12px}
+.realphotos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+@media(min-width:700px){.realphotos{grid-template-columns:repeat(4,1fr)}}
+.realphotos img{width:100%;height:150px;object-fit:cover;border-radius:14px;border:1px solid rgba(220,188,125,.5)}
 </style><style id="mobile-fix">
 section[id],div[id]{scroll-margin-top:84px}
 .top{background:rgba(7,26,21,.97);z-index:90;box-shadow:0 6px 24px rgba(0,0,0,.22)}
@@ -264,6 +286,21 @@ section[id],div[id]{scroll-margin-top:84px}
 <section id="gallery" class="dark"><div class="wrap reveal"><div class="eyebrow">Gallery</div><h2>Moments at The Bridge</h2>
 <p class="lead">Tap any photo to view.</p><div class="gallery" id="gal"></div></div></section>
 
+<section id="reels"><div class="wrap reveal"><div class="eyebrow">Reels</div><h2>Feel The Bridge</h2><p class="lead">Tap a reel to play.</p><div class="reels"><div class="reel" role="button" aria-label="Play Rooms reel"><video muted loop playsinline preload="none" poster="https://images.unsplash.com/photo-1611892440504-42a792e24d32?q=80&w=700&auto=format&fit=crop" src="https://videos.pexels.com/video-files/3773486/3773486-hd_1920_1080_30fps.mp4"></video><div class="shade"></div><div class="play"><svg viewBox="0 0 24 24"><path d="M6 3l16 9-16 9z"/></svg></div><div class="tag"><small>Stay</small>Rooms</div></div><div class="reel" role="button" aria-label="Play Wedding reel"><video muted loop playsinline preload="none" poster="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=700&auto=format&fit=crop" src="https://videos.pexels.com/video-files/6963744/6963744-hd_1920_1080_25fps.mp4"></video><div class="shade"></div><div class="play"><svg viewBox="0 0 24 24"><path d="M6 3l16 9-16 9z"/></svg></div><div class="tag"><small>Celebrate</small>Wedding</div></div><div class="reel" role="button" aria-label="Play Dining reel"><video muted loop playsinline preload="none" poster="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=700&auto=format&fit=crop" src="https://videos.pexels.com/video-files/3129671/3129671-hd_1920_1080_30fps.mp4"></video><div class="shade"></div><div class="play"><svg viewBox="0 0 24 24"><path d="M6 3l16 9-16 9z"/></svg></div><div class="tag"><small>Brij of Spices</small>Dining</div></div><div class="reel" role="button" aria-label="Play Pool reel"><video muted loop playsinline preload="none" poster="https://images.unsplash.com/photo-1571896349842-33c89424de2d?q=80&w=700&auto=format&fit=crop" src="https://videos.pexels.com/video-files/2022395/2022395-hd_1920_1080_30fps.mp4"></video><div class="shade"></div><div class="play"><svg viewBox="0 0 24 24"><path d="M6 3l16 9-16 9z"/></svg></div><div class="tag"><small>Relax</small>Pool</div></div></div></div></section>
+<section id="offers" style="background:#fff"><div class="wrap reveal"><div class="eyebrow">Book Direct</div><h2>Why book with us directly</h2><div class="offergrid">
+<div class="offer"><h3>Best rate on call</h3><p>Call or WhatsApp us for the best available rate for your dates.</p></div>
+<div class="offer"><h3>Flexible enquiry</h3><p>Rooms, banquet or dining — one message, quick confirmation.</p></div>
+<div class="offer"><h3>Personal assistance</h3><p>Early check-in, extra bed or celebration plans — just ask our team.</p></div>
+</div><p style="text-align:center;margin-top:22px"><a class="btn dark" href="#book">Enquire Now</a></p></div></section>
+<section id="wedding" class="dark"><div class="wrap reveal"><div class="eyebrow">Weddings at The Bridge</div><h2>Your date, our celebration</h2>
+<p class="lead">Main hall 300 seated / 500 floating • 4 banquet halls • bridal room • parking for 50 cars • power backup.</p>
+<div class="realphotos">
+<img loading="lazy" src="https://thebridgehotel.in/img/banner1.jpg" alt="The Bridge Hotel">
+<img loading="lazy" src="https://thebridgehotel.in/img/banner2.jpg" alt="The Bridge Hotel">
+<img loading="lazy" src="https://thebridgehotel.in/img/banner3.jpg" alt="The Bridge Hotel">
+<img loading="lazy" src="https://thebridgehotel.in/img/banner4.jpg" alt="The Bridge Hotel">
+</div>
+<p style="margin-top:22px"><a class="btn" href="#book" onclick="setType('Banquet / Wedding')">Check Your Wedding Date</a></p></div></section>
 <section id="book"><div class="wrap contact reveal"><div><div class="eyebrow">Book / Enquire</div><h2>Easy booking, one message</h2>
 <p class="info"><b>The Bridge Hotel</b><br>84/78, GT Road, Anwarganj, Jareeb Chowki,<br>Kanpur, Uttar Pradesh 208003<br><br>
 <b>Call</b><br><a href="tel:+919696755955">+91 96967 55955</a> • <a href="tel:+918052955855">+91 80529 55855</a><br><br>
@@ -312,7 +349,7 @@ const _wm=document.getElementById('wamobile');if(_wm)_wm.href=waLink('Hello The 
 const rooms=[
 ['Executive Room','photo-1611892440504-42a792e24d32','Single & double occupancy.',['AC room','Wi-Fi in entire building','Safety deposit locker']],
 ['Family Suite','photo-1590490360182-c33d57733427','For families and wedding guests.',['AC suite','Wi-Fi in entire building','Safety deposit locker']]];
-document.getElementById('roomcards').innerHTML=rooms.map(r=>`<article class="card"><img loading="lazy" src="https://images.unsplash.com/${r[1]}?q=80&w=1200&auto=format&fit=crop" alt="${r[0]}"><div><h3>${r[0]}</h3><p>${r[2]}</p><ul>${r[3].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn dark" href="#book" onclick="setType('${r[0]}')">Enquire on WhatsApp</a></div></article>`).join('');
+document.getElementById('roomcards').innerHTML=rooms.map(r=>`<article class="card"><img loading="lazy" src="https://images.unsplash.com/${r[1]}?q=80&w=1200&auto=format&fit=crop" alt="${r[0]}"><div><h3>${r[0]}</h3><span class="price-note">Price on enquiry</span><p>${r[2]}</p><ul>${r[3].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn dark" href="#book" onclick="setType('${r[0]}')">Enquire on WhatsApp</a></div></article>`).join('');
 const oldGal=['https://thebridgehotel.in/img/banner1.jpg','https://thebridgehotel.in/img/banner2.jpg','https://thebridgehotel.in/img/banner3.jpg','https://thebridgehotel.in/img/banner4.jpg'];
 const gal=['photo-1566073771259-6a8506099945','photo-1519167758481-83f550bb49b3','photo-1611892440504-42a792e24d32','photo-1414235077428-338989a2e8c0','photo-1551882547-ff40c63fe5fa','photo-1582719478250-c89cae4dc85b','photo-1578683010236-d716f9a3f461','photo-1445019980597-93fa8acb246c'];
 document.getElementById('gal').innerHTML=oldGal.map(g=>`<img loading="lazy" src="${g}" alt="The Bridge Hotel photo" onclick="openLb(this.src)">`).join('')+gal.map(g=>`<img loading="lazy" src="https://images.unsplash.com/${g}?q=80&w=1000&auto=format&fit=crop" alt="Hotel photo" onclick="openLb(this.src)">`).join('');
@@ -396,4 +433,6 @@ form input[type=date]{font-size:14px;padding:12px 8px;min-width:0;width:100%}
 .guests-input:focus{border-color:#12362b;box-shadow:0 0 0 3px rgba(201,164,92,.25)}
 @media(max-width:900px){.bookbar input[type=date]{font-size:13px!important}.bookbar label{padding:12px 8px!important}}
 </style>
-</body></html>
+<script>
+document.querySelectorAll('.reel').forEach(function(card){var v=card.querySelector('video');card.addEventListener('click',function(){if(v.paused){document.querySelectorAll('.reel video').forEach(function(o){if(o!==v){o.pause();o.closest('.reel').classList.remove('playing')}});v.play();card.classList.add('playing')}else{v.pause();card.classList.remove('playing')}})});
+</script></body></html>
