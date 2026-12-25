@@ -421,3 +421,9 @@ nav a.active{color:#a9823f!important;font-weight:600}
 .hero .kicker{color:#fff!important;font-weight:700;text-shadow:0 2px 14px rgba(0,0,0,.65),0 1px 3px rgba(0,0,0,.8)}
 .hero .kicker,.hero h1,.hero .rule,.hero .in>p{transition:opacity 1.2s ease,transform 1.2s ease}
 .hero.hide-text .kicker,.hero.hide-text h1,.hero.hide-text .rule,.hero.hide-text .in>p{opacity:0;transform:translateY(-18px);pointer-events:none}
+
+/* subpages: single heading, clean gap after page hero */
+.page-hero+section{padding-top:48px}
+#dining .split>div>p:first-child{font-size:20px;color:#3a2320}
+#book .info{margin-top:0}
+@media(max-width:900px){.page-hero+section{padding-top:36px}}
