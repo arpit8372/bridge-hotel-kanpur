@@ -5,7 +5,16 @@
 <meta property="og:title" content="The Bridge Hotel Kanpur"><meta property="og:description" content="Stay, weddings, banquets & dining in the heart of Kanpur."><meta property="og:type" content="website"><meta property="og:image" content="https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1200&auto=format&fit=crop">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Hotel","name":"The Bridge Hotel","starRating":{"@type":"Rating","ratingValue":"4"},"address":{"@type":"PostalAddress","streetAddress":"84/78, GT Road, Anwarganj, Jareeb Chowki","addressLocality":"Kanpur","postalCode":"208003","addressCountry":"IN"},"telephone":"+91-9696755955","email":"thebridge.knp@gmail.com","geo":{"@type":"GeoCoordinates","latitude":26.458653,"longitude":80.329009}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Hotel","name":"The Bridge Hotel","starRating":{"@type":"Rating","ratingValue":"4"},"address":{"@type":"PostalAddress","streetAddress":"84/78, GT Road, Anwarganj, Jareeb Chowki","addressLocality":"Kanpur","postalCode":"208003","addressCountry":"IN"},"telephone":"+91-9696755955","email":"thebridge.knp@gmail.com","geo":{"@type":"GeoCoordinates","latitude":26.458653,"longitude":80.329009}}
+function tabType(b,t){document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');setType(t)}
+const hero=document.getElementById('hero');
+hero.addEventListener('mousemove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;hero.style.setProperty('--mx',x*100+'%');hero.style.setProperty('--my',y*100+'%');hero.querySelector('.in').style.transform=`perspective(900px) rotateY(${(x-.5)*7}deg) rotateX(${(.5-y)*7}deg)`});
+hero.addEventListener('mouseleave',()=>hero.querySelector('.in').style.transform='');
+document.getElementById('particles').innerHTML=Array.from({length:36},()=>`<i style="left:${Math.random()*100}%;animation-duration:${7+Math.random()*9}s;animation-delay:${-Math.random()*10}s"></i>`).join('');
+document.querySelectorAll('.card,.amen div').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.transform=`perspective(800px) rotateY(${((e.clientX-r.left)/r.width-.5)*8}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*8}deg) translateY(-6px)`});c.addEventListener('mouseleave',()=>c.style.transform='')});
+const vid=document.querySelector('.hero video');vid&&vid.play().catch(()=>{vid.style.display='none'});
+addEventListener('scroll',()=>{const y=scrollY;if(y<innerHeight){hero.querySelector('.bg').style.translate=`0 ${y*.25}px`;if(vid)vid.style.translate=`0 ${y*.18}px`}},{passive:true});
+</script>
 <style>
 :root{--g:#0e2f26;--g2:#081f19;--gold:#c6a15b;--gold2:#e9d3a0;--cream:#f7f1e5;--ink:#2b2b26}
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:Jost,sans-serif;color:var(--ink);background:var(--cream);padding-bottom:0}
@@ -50,18 +59,43 @@ footer{background:var(--g2);color:#cfc9b8;text-align:center;padding:56px 20px 11
 .split,.contact{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr}.amen{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}
 .bookbar{grid-template-columns:1fr 1fr;bottom:16px}.bookbar button{grid-column:span 2;padding:16px}.hero{padding-bottom:280px}section{padding:68px 6vw}
 .mobilebar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:65}.mobilebar a{padding:16px;text-align:center;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:13px}.mobilebar a:first-child{background:var(--gold);color:#1d1608}.mobilebar a:last-child{background:#128c4b;color:#fff}.wa{bottom:76px}}
+
+/* AUDIT UPGRADE: Taj/Leela/ITC/Aman/FourSeasons/Marriott patterns */
+.hero .bg{animation:kenburns 22s ease-in-out infinite alternate;transform:scale(1.08)}
+@keyframes kenburns{from{transform:scale(1.08) translate(0,0)}to{transform:scale(1.22) translate(-2%,2%)}}
+.hero video{animation:vidzoom 18s ease-in-out infinite alternate}
+@keyframes vidzoom{from{transform:scale(1)}to{transform:scale(1.12)}}
+.hero .glow{position:absolute;inset:0;z-index:1;background:radial-gradient(circle at var(--mx,50%) var(--my,40%),rgba(233,211,160,.35),transparent 42%);pointer-events:none;transition:.2s}
+.particles{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.particles i{position:absolute;bottom:-10px;width:5px;height:5px;border-radius:50%;background:var(--gold2);opacity:.7;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-110vh) translateX(40px);opacity:0}}
+.hero .in{transform-style:preserve-3d;transition:transform .25s ease-out}
+.hero h1{text-shadow:0 10px 40px rgba(0,0,0,.5)}
+.scrollcue{position:absolute;z-index:3;left:50%;bottom:150px;transform:translateX(-50%);color:#fff;letter-spacing:.3em;font-size:11px;animation:bob 2s infinite}
+@keyframes bob{50%{transform:translate(-50%,8px)}}
+.bookbar{border-top:4px solid var(--gold)} .direct{position:absolute;z-index:3;bottom:118px;left:50%;transform:translateX(-50%);color:var(--gold2);letter-spacing:.12em;font-size:13px;text-transform:uppercase}
+.card{transform-style:preserve-3d;will-change:transform}.card img{transition:transform .6s}.card:hover img{transform:scale(1.08)}
+.gallery img{filter:saturate(.95)}.gallery img:hover{transform:scale(1.06) rotate(.5deg)}
+.amen div{transition:.3s}.amen div:hover{transform:translateY(-6px);border-bottom:3px solid var(--gold)}
+.split img{box-shadow:24px 24px 0 rgba(198,161,91,.25)}
+.marquee{background:var(--gold);color:#1d1608;overflow:hidden;white-space:nowrap;padding:14px 0;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+.marquee div{display:inline-block;animation:mq 26s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+.exp{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.exp article{position:relative;height:380px;overflow:hidden;color:#fff}.exp img{height:100%;width:100%;object-fit:cover;transition:.7s}.exp article:hover img{transform:scale(1.1)}.exp div{position:absolute;inset:auto 0 0;padding:28px;background:linear-gradient(transparent,rgba(0,0,0,.85))}.exp h3{font-size:28px}
+.tabs{display:flex;gap:8px;justify-content:center;margin-bottom:22px;flex-wrap:wrap}.tabs button{padding:11px 22px;border:1px solid var(--gold);background:transparent;cursor:pointer;letter-spacing:.1em;text-transform:uppercase;font-family:inherit}.tabs button.on{background:var(--gold)}
+@media(max-width:900px){.exp{grid-template-columns:1fr}.scrollcue{display:none}.direct{bottom:250px;width:92vw;text-align:center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <!-- DUMMY MEDIA: hero video + Unsplash images are placeholders, replace with hotel's real photos/video. WhatsApp number below is hotel's listed phone, confirm WhatsApp enabled. -->
 <header class="top" id="top"><a class="logo" href="#"><b>THE BRIDGE</b><small>HOTEL • KANPUR</small></a><button class="menu" aria-label="Menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
 <nav><a href="#about">About</a><a href="#rooms">Rooms</a><a href="#banquet">Banquet</a><a href="#dining">Dining</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a><a class="btn" style="padding:11px 22px" href="#book">Book Now</a></nav></header>
 
-<div class="hero"><div class="bg"></div>
+<div class="hero" id="hero"><div class="bg"></div><div class="glow"></div><div class="particles" id="particles"></div>
 <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1600&auto=format&fit=crop">
 <source src="https://cdn.coverr.co/videos/coverr-luxury-hotel-lobby-5244/1080p.mp4" type="video/mp4"></video>
 <div class="in"><div class="kicker">★★★★ &nbsp;GT Road • Kanpur</div><h1>The Bridge Hotel</h1><div class="rule"></div>
 <p>A 4-star business hotel in the heart of Kanpur — comfortable AC rooms, grand banquet halls, multi-cuisine dining and warm hospitality, minutes from the railway station.</p>
 <a class="btn" href="#book">Book Your Stay</a> <a class="btn ghost" href="#banquet">Plan Your Wedding</a></div>
-<form class="bookbar" id="quickbook">
+<div class="direct">Book direct on WhatsApp — best rate confirmed by hotel</div><div class="scrollcue">SCROLL ↓</div><form class="bookbar" id="quickbook">
 <label>Check-in<input type="date" name="in" required></label>
 <label>Check-out<input type="date" name="out" required></label>
 <label>Guests<select name="guests"><option>1 Guest</option><option selected>2 Guests</option><option>3 Guests</option><option>4+ Guests</option></select></label>
@@ -74,7 +108,12 @@ footer{background:var(--g2);color:#cfc9b8;text-align:center;padding:56px 20px 11
 <p>Business travellers, families and wedding guests choose us for comfortable rooms, celebration spaces and a team that looks after every detail.</p>
 <div class="stats"><div><b>4★</b><span>Business Hotel</span></div><div><b>4</b><span>Banquet Halls</span></div><div><b>3 km</b><span>Railway Station</span></div><div><b>24×7</b><span>Front Desk</span></div></div></div></div></section>
 
-<section id="rooms" style="background:#fff"><div class="wrap reveal"><div class="eyebrow">Stay With Us</div><h2>Rooms &amp; Suites</h2>
+<div class="marquee"><div>Stay ✦ Weddings ✦ Banquets ✦ Brij of Spices ✦ GT Road Kanpur ✦ Stay ✦ Weddings ✦ Banquets ✦ Brij of Spices ✦ GT Road Kanpur ✦&nbsp;</div></div>
+<section><div class="wrap reveal"><div class="eyebrow">Experiences</div><h2>More than a stay</h2><p class="lead">Like Taj/Leela experience-led pages — choose your occasion, we handle the rest.</p><div class="exp">
+<article><img loading="lazy" src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=1200&auto=format&fit=crop"><div><h3>Weddings</h3><p>300 seated • 500 floating</p></div></article>
+<article><img loading="lazy" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1200&auto=format&fit=crop"><div><h3>Dining</h3><p>Brij of Spices multi-cuisine</p></div></article>
+<article><img loading="lazy" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1200&auto=format&fit=crop"><div><h3>Business Stay</h3><p>GT Road • near station</p></div></article>
+</div></div></section><section id="rooms" style="background:#fff"><div class="wrap reveal"><div class="eyebrow">Stay With Us</div><h2>Rooms &amp; Suites</h2>
 <p class="lead">AC rooms with Wi-Fi, flat-screen TV and room service. Tap enquire — we confirm availability and best rate on WhatsApp, no advance needed to ask.</p><div class="cards" id="roomcards"></div></div></section>
 
 <section id="banquet" class="banquet"><div class="wrap reveal"><div class="eyebrow">Weddings &amp; Events</div><h2>Your celebration, beautifully hosted</h2>
@@ -102,7 +141,7 @@ footer{background:var(--g2);color:#cfc9b8;text-align:center;padding:56px 20px 11
 <b>Call</b><br><a href="tel:+919696755955">+91 96967 55955</a> • <a href="tel:+918052955855">+91 80529 55855</a><br><br>
 <b>Email</b><br><a href="mailto:thebridge.knp@gmail.com">thebridge.knp@gmail.com</a><br><br>
 Fill the form — it opens WhatsApp with your details ready. Prefer email? Use the email button.</p></div>
-<form id="enquiry">
+<div class="tabs"><button type="button" class="on" onclick="tabType(this,'Executive Room')">Rooms</button><button type="button" onclick="tabType(this,'Banquet / Wedding')">Banquet</button><button type="button" onclick="tabType(this,'Dining')">Dining</button></div><form id="enquiry">
 <input required name="name" placeholder="Your name"><input required name="phone" type="tel" placeholder="Phone / WhatsApp">
 <label style="font-size:12px;letter-spacing:.1em">CHECK-IN<input type="date" name="in"></label>
 <label style="font-size:12px;letter-spacing:.1em">CHECK-OUT<input type="date" name="out"></label>
